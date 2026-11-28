@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-28",
-  "path": "02_読書メモ/ゼロから始めるObsidian〜AI時代の最強メモ習慣〜- 非エンジニアのためのAIハックまのっち.md",
+  "date": "2026-11-29",
+  "path": "Books/コレクションと資本主義 _ 「美術と蒐集」を知れば経済の核心がわかる.md",
   "book": {
-    "title": "ゼロから始めるObsidian〜AI時代の最強メモ習慣〜: 情報収集を「自動化」し、「書く」ことだけに集中する方法",
-    "author": "非エンジニアのためのAIハック|まのっち",
-    "publisher": "",
-    "publish_date": "",
-    "desc": "",
-    "local_cover": "",
-    "remote_cover": "https://m.media-amazon.com/images/I/81a0WRkq11L._SX1024.jpg"
+    "title": "コレクションと資本主義 : 「美術と蒐集」を知れば経済の核心がわかる",
+    "author": "水野和夫, 山本豊津 [著]",
+    "publisher": "KADOKAWA",
+    "publish_date": "2017.9",
+    "desc": "「蒐集」の本質から資本主義と芸術の驚くべき関係まで......唯一無二の対話。",
+    "local_cover": "/home/runner/work/book-slack-cloud/book-slack-cloud/data/Books/covers/9784040821849.webp",
+    "remote_cover": ""
   },
   "history_before": [
     "02_読書メモ/達人に学ぶSQL徹底指南書 第2版 初級者で終わりたくないあなたへ CodeZine BOOKS-ミック.md",
@@ -155,9 +155,10 @@
     "Books/ヘルシープログラマ _ プログラミングを楽しく続けるための健康Hack.md",
     "02_読書メモ/SAP認定試験問題集 C_TS462_2022SAP認定試験対策シリーズ- スキルアップ講座.md",
     "Books/ローマは一日にして成らず. 上.md",
-    "Books/キクタンTOEIC TEST SCORE 800.md"
+    "Books/キクタンTOEIC TEST SCORE 800.md",
+    "02_読書メモ/ゼロから始めるObsidian〜AI時代の最強メモ習慣〜- 非エンジニアのためのAIハックまのっち.md"
   ],
-  "comment": "「あとで読む」で終わっていたメモが、つながって知識になる感覚ってちょっと感動なんですよね📒 Obsidianをゼロから始めたい人向けに、情報収集の自動化までカバーしてくれる一冊。非エンジニア目線で書かれてるので、「難しそう」と身構えてる人こそ手に取ってみてほしいです。",
+  "comment": "「集めること」ってただの趣味かと思いきや、実は資本主義の根っこにある欲望とつながってる——そんな視点をくれる一冊です📚 経済学者と画廊オーナーの対話形式だから、美術にも経済にも詳しくなくてもスルスル読めて、お金とモノの見方がちょっと変わりますよ。",
   "targets": [
     "primary",
     "secondary",

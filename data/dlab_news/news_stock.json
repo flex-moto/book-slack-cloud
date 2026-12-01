@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-11-30T23:00:46.658944+00:00",
+  "last_checked_at": "2026-12-01T23:00:50.603456+00:00",
   "articles": [
+    {
+      "title": "T3 Codeとは？複数のAIエージェントを1画面で束ねて連携させる無料ツール",
+      "dlab_url": "https://daigovideolab.jp/blog/dyyrnjqqfw5kgw6g5i6t9c",
+      "published": "2026-12-01",
+      "url": "https://daigovideolab.jp/blog/dyyrnjqqfw5kgw6g5i6t9c",
+      "summary": "Dラボの記事「T3 Codeとは？」は、T3 Codeを既存のAIエージェント（Claude Code、Codexなど）を1画面でまとめて操作する無料のオープンソース「操作盤」と紹介する。既存サブスクリプションを持ち込める点や、異なる提供元のエージェント間で作業を委譲できる点を特徴として挙げる。",
+      "detail": "対象記事はDラボ（daigovideolab.jp）の2026-12-01公開ブログ。資料で確認できる内容は以下の通り。T3 CodeはAIモデルや新しいコーディングエージェント本体ではなく、手元のClaude Code、Codex、Antigravity、Grokなどを1画面で操作する無料のオープンソースツールとされる。既存のサブスクリプションをそのまま持ち込め（BYOS）、別メーカーのエージェント同士で作業を渡し合えるクロスプロバイダー委譲が強みとされる。記事では、11月下旬に問題となった他ツールの認証ファイルからのアカウントID読み取りはv0.1.12で廃止され、DO_NOT_TRACK=1やモバイル個別スイッチへの対応も改善点として触れられている。一方、初期権限がFull accessである点と、デスクトップ版にテレメトリの UIスイッチが無い点は残るため、初期設定の見直しが必要とされる。競合比較として、AI IDE（Cursor、VS Code）やオーケストレーター（Conductor、Paradev、herdr）との違いも記載されている。note掲載の検証記事への言及もあるが、本要約は対象記事の資料範囲に限定している。",
+      "collected_at": "2026-12-01T23:00:50.603456+00:00"
+    },
     {
       "title": "【News】Google元CEOのAI演説に卒業生がブーイング、11月の投稿との関係は要確認",
       "dlab_url": "https://daigovideolab.jp/blog/zdh260lgdoq5xckgcgsnv",

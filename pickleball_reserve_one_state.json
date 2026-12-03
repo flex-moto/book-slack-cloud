@@ -86,7 +86,7 @@
     "19:00 コートD": "booked",
     "20:00 コートA": "booked",
     "20:00 コートB": "booked",
-    "20:00 コートC": "available",
+    "20:00 コートC": "booked",
     "20:00 コートD": "booked",
     "21:00 コートA": "booked",
     "21:00 コートB": "available",

@@ -27,7 +27,7 @@
     "19:00 Aコート": "booked",
     "19:00 Bコート": "booked",
     "20:00 Aコート": "booked",
-    "20:00 Bコート": "available",
+    "20:00 Bコート": "booked",
     "21:00 Aコート": "booked",
     "21:00 Bコート": "booked"
   },

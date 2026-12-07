@@ -1,7 +1,178 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-03T23:00:51.799418+00:00",
+  "last_checked_at": "2026-12-07T00:19:20.504449+00:00",
   "articles": [
+    {
+      "title": "【News】Tibo氏がリセット完了と翌日の再リセットを予告",
+      "dlab_url": "https://daigovideolab.jp/blog/z44i1wfbr7qwbu0l3kmkrr",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/z44i1wfbr7qwbu0l3kmkrr",
+      "collected_at": "2026-12-07T00:19:18.777Z",
+      "summary": "Tibo氏がリセット完了と翌日の再リセット予定を投稿しました。",
+      "detail": "12月2日UTCのX投稿に基づく情報です。対象製品や、予告された再リセットが完了したかは資料から確認できません。"
+    },
+    {
+      "title": "【News】AIの画面デザインを業種に合わせる「UI UX Pro Max」をXで紹介",
+      "dlab_url": "https://daigovideolab.jp/blog/ys78q8y5d3rf3opkyos4q",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/ys78q8y5d3rf3opkyos4q",
+      "collected_at": "2026-12-07T00:19:18.777Z",
+      "summary": "業種に合わせた画面設計を支援する「UI UX Pro Max」が紹介されました。",
+      "detail": "制作前に色・文字・配置の統一ルールを作るAIスキルです。無料版と有料版があり、導入数やスター数は投稿者の主張として紹介されています。"
+    },
+    {
+      "title": "【News】リック・ルービン氏が語るAI時代の創造性「作品よりアイデアにある」",
+      "dlab_url": "https://daigovideolab.jp/blog/xavroygmwnjlo3cuscxgjo",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/xavroygmwnjlo3cuscxgjo",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "リック・ルービン氏がAI時代の創造性は人のアイデアにあると語りました。",
+      "detail": "対談で、完成品より構想やプロンプトに創造性があるとの本人の見解を示しました。AIは独自の視点を持たない道具だと捉えています。"
+    },
+    {
+      "title": "【News】AWSとAnthropic、Claudeを企業の自社データセンターで利用可能に",
+      "dlab_url": "https://daigovideolab.jp/blog/sdxwziv0mveszdi1wfqmte",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/sdxwziv0mveszdi1wfqmte",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "AWSとAnthropicが企業の自社データセンターでClaudeを運用する仕組みを発表しました。",
+      "detail": "AI Factoriesなどの専用基盤を使うオンプレミス提供です。提供元にもデータを見られずに運用できる構成として紹介されています。"
+    },
+    {
+      "title": "【News】脳活動の記録をQwenに入力し、頭の中で唱えた文章を復元する実験",
+      "dlab_url": "https://daigovideolab.jp/blog/p6vtwvyz9om462u6hjbotv",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/p6vtwvyz9om462u6hjbotv",
+      "collected_at": "2026-12-07T00:19:18.777Z",
+      "summary": "RuxyTraceが脳活動記録から文章を復元する実験を公表しました。",
+      "detail": "埋め込み電極の公開研究データを変換プログラムでQwen2.5-7Bへ入力しました。50単語に限った条件での検証で、無断で自由な思考を読める技術ではありません。"
+    },
+    {
+      "title": "【News】MiniMax、長時間の開発に対応する新型AI「M4」をAPIなどで提供開始",
+      "dlab_url": "https://daigovideolab.jp/blog/nymurybpr1t6cmx1d06ln",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/nymurybpr1t6cmx1d06ln",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "MiniMaxが新型AI「M4」をAPIや開発支援ツールで提供開始しました。",
+      "detail": "長時間のプログラム開発や3D生成に対応すると紹介されています。記事時点でモデルの重みの公開時期は未定です。"
+    },
+    {
+      "title": "【News】Google Labs、絵やアイデアからゲームを作る実験ツール「Pillowfort」を公開",
+      "dlab_url": "https://daigovideolab.jp/blog/n0f3bi9z6annnevfolj6",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/n0f3bi9z6annnevfolj6",
+      "collected_at": "2026-12-07T00:19:18.777Z",
+      "summary": "Google Labsがゲーム制作ツール「Pillowfort」を先行公開しました。",
+      "detail": "絵やアイデアから2D・3Dゲームを作り、画面への描き込みで修正できます。12月3日から日本を含む7カ国の18歳以上向けに提供する実験的なWebツールです。"
+    },
+    {
+      "title": "【News】Meta、AIエージェント専用端末「Muse Charm」を米国で発売",
+      "dlab_url": "https://daigovideolab.jp/blog/k9h5kj3filbo2qcs72lpj",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/k9h5kj3filbo2qcs72lpj",
+      "collected_at": "2026-12-07T00:19:18.777Z",
+      "summary": "Metaが米国でMuse専用端末「Muse Charm」を発売しました。",
+      "detail": "299ドルで18歳以上向けの数量限定端末です。声でAIに作業を頼める一方、実験的な試みと報じられています。"
+    },
+    {
+      "title": "【News】OpenAIとSpaceXが新合意、Grok Build（旧Cursor）へのAIモデル提供を継続しAstraも拡大",
+      "dlab_url": "https://daigovideolab.jp/blog/jrku3ont2lhycx5mwbsi0l",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/jrku3ont2lhycx5mwbsi0l",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "OpenAIとSpaceXがGrok Buildでのモデル提供継続に合意しました。",
+      "detail": "12月2日発表。旧Cursorでの提供終了方針から、保護措置の強化などを前提に継続へ転じたとしています。具体的な保護措置や契約の金銭条件は確認できません。"
+    },
+    {
+      "title": "【News】higurashi、聞きながら話す音声AI「Haru-122B-A10B-Preview」を公開、Webでデモ体験も",
+      "dlab_url": "https://daigovideolab.jp/blog/g1l9ng80ckqn2y97jkx5y",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/g1l9ng80ckqn2y97jkx5y",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "higurashiが聞きながら話す音声AI「Haru-122B-A10B-Preview」を公開しました。",
+      "detail": "12月4日公開の全二重音声対話モデルで、日本語など9言語に対応します。Webデモで体験できますが、調整前の初期版で応答の安定性にばらつきがあります。"
+    },
+    {
+      "title": "【News】BytePlus、Seed Audio 1.5に映像に合わせた音声生成機能を追加",
+      "dlab_url": "https://daigovideolab.jp/blog/dkmeooetp1mhqncbsyhzf",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/dkmeooetp1mhqncbsyhzf",
+      "collected_at": "2026-12-07T00:19:18.777Z",
+      "summary": "BytePlusが映像に合わせた音声生成をSeed Audio 1.5で発表しました。",
+      "detail": "セリフ・効果音・音楽の生成や個別編集、30以上の言語の吹き替えに対応すると説明しています。性能は企業発表で、独立検証は確認できません。"
+    },
+    {
+      "title": "【News】米主要8社、耐量子暗号への移行を急ぐ政府指針を支持",
+      "dlab_url": "https://daigovideolab.jp/blog/c1jew1fb93navlyuecah8a",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/c1jew1fb93navlyuecah8a",
+      "collected_at": "2026-12-07T00:19:18.777Z",
+      "summary": "米主要8社が耐量子暗号への移行加速を促す政府指針を支持しました。",
+      "detail": "12月2日の共同声明です。将来の量子計算に備える暗号への移行を支持しますが、各社の具体的な製品対応や期限は示されていません。"
+    },
+    {
+      "title": "【News】X投稿がGemini 4 Neonの音声再生画面を紹介、生成の仕組みは未確認",
+      "dlab_url": "https://daigovideolab.jp/blog/bvyxgg96ze9k100p2oryn",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/bvyxgg96ze9k100p2oryn",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "Gemini 4 Neonの音声再生画面を示すX投稿が紹介されました。",
+      "detail": "動画では約47秒の音声が再生されています。モデルが直接生成した音声か、別の読み上げ機能かは未確認で、公式の新機能発表として扱える情報ではありません。"
+    },
+    {
+      "title": "【News】EU、同意のない性的画像を作るAIの禁止措置を適用開始",
+      "dlab_url": "https://daigovideolab.jp/blog/bjzqikwu808bvrodga8mwk",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/bjzqikwu808bvrodga8mwk",
+      "collected_at": "2026-12-07T00:19:18.777Z",
+      "summary": "EUが同意のない性的画像などを生成するAIへの禁止措置を適用開始したと報じられました。",
+      "detail": "Dラボ記事は12月2日の適用開始と、問題のある生成を防ぐ技術的保護措置が提供事業者に求められることを紹介しています。"
+    },
+    {
+      "title": "【News】Tripo、画像から3Dモデルを作る「H3.5 Preview」を公開",
+      "dlab_url": "https://daigovideolab.jp/blog/9zazidlg2flp7furturr",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/9zazidlg2flp7furturr",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "Tripoが画像から3Dモデルを作る「H3.5 Preview」を公開しました。",
+      "detail": "Tripo Studioで試せる先行版です。参照画像への忠実さや3Dプリント対応を同社が説明していますが、料金や修正精度の詳細は投稿から確認できません。"
+    },
+    {
+      "title": "【News】Geminiが過去のチャットからスキルを自動作成か、アプリ解析で手がかり",
+      "dlab_url": "https://daigovideolab.jp/blog/8ukrguy62ecuqpa4t7vx8p",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/8ukrguy62ecuqpa4t7vx8p",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "Geminiが過去の会話からスキルを作る機能の開発が報じられました。",
+      "detail": "アプリ解析で表示文言が見つかった段階です。テスト端末での動作や提供時期・対象アカウントは未確認で、利用可能になったという発表ではありません。"
+    },
+    {
+      "title": "【News】日本のサイバー攻撃の被害報告が人口当たりで米国を超過、情報漏えいも急増",
+      "dlab_url": "https://daigovideolab.jp/blog/6q08i10bzltx927d0k7nad",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/6q08i10bzltx927d0k7nad",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "日本のサイバー攻撃による情報漏えい増加が報じられました。",
+      "detail": "MM総研は10月末までの公表分を可能性込みで約3億7600万件と集計。人口当たり被害報告が米国を超えたとの別の推計も紹介されています。漏えい件数は実人数を示す数字ではありません。"
+    },
+    {
+      "title": "【News】Microsoft 365 CopilotのReLeak、外部メールから機密情報が漏れる3つの手口",
+      "dlab_url": "https://daigovideolab.jp/blog/4oz5cno6mkwxtta6izrdq",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/4oz5cno6mkwxtta6izrdq",
+      "collected_at": "2026-12-07T00:19:18.778Z",
+      "summary": "Cato NetworksがMicrosoft 365 Copilotの情報流出攻撃「ReLeak」を報告しました。",
+      "detail": "外部メールに偽の指示を含めAIを操作する3つのゼロクリック攻撃です。報告では3件とも修正済みで、顧客の被害事例は把握されていません。"
+    },
+    {
+      "title": "【News】中国、人型ロボットの倫理基準案を公表",
+      "dlab_url": "https://daigovideolab.jp/blog/0z2ruy9zsf4ad61a1e78ub",
+      "published": "2026-12-05",
+      "url": "https://daigovideolab.jp/blog/0z2ruy9zsf4ad61a1e78ub",
+      "collected_at": "2026-12-07T00:19:18.767Z",
+      "summary": "中国が人型ロボットの倫理基準案を公表しました。",
+      "detail": "感情モードを解除するスイッチや親密な身体的接触への承認を求め、感情的依存を防ぐ狙いの提案です。確定した施行内容ではありません。"
+    },
     {
       "title": "T3 Codeとは？複数のAIエージェントを1画面で束ねて連携させる無料ツール",
       "dlab_url": "https://daigovideolab.jp/blog/dyyrnjqqfw5kgw6g5i6t9c",

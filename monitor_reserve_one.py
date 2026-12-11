@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, date, time
 from pathlib import Path
@@ -29,6 +30,30 @@ def validate_availability_response(body):
         return
     raise ValueError('unexpected availability response')
 
+TARGET_LABEL = f'{TARGET.month}月{TARGET.day}日(土)'
+SLOT_STATUSES = {'空き枠': 'available', '予約済': 'booked', '予約不可': 'unavailable'}
+
+
+def parse_slot_labels(labels, courts):
+    """Require exactly one recognized status for each target court/hour."""
+    expected = {f'{hour:02}:00 {court}' for hour in range(7, 22) for court in courts}
+    slots = {}
+    for label in labels:
+        match = re.fullmatch(re.escape(TARGET_LABEL) + r'\s+(.+?)\s+(\d{1,2}):00\s+(\S+)', label)
+        if not match:
+            raise ValueError(f'unexpected target slot label: {label!r}')
+        court, hour, status = match.groups()
+        slot = f'{int(hour):02}:00 {court}'
+        if slot not in expected or status not in SLOT_STATUSES:
+            raise ValueError(f'unexpected target slot label: {label!r}')
+        if slot in slots:
+            raise ValueError(f'duplicate target slot: {slot}')
+        slots[slot] = SLOT_STATUSES[status]
+    if slots.keys() != expected:
+        raise ValueError(f'incomplete target calendar: missing {sorted(expected - slots.keys())}')
+    return slots
+
+
 def read_grid(page, courts):
     # Select an alternate start if the target is already the initial day.
     # Selecting an already-displayed range may use a client cache and emit no
@@ -37,7 +62,6 @@ def read_grid(page, courts):
     start_day = 18 if initial_target else 19
     expected_from = f'2026-12-{start_day:02}'
     day_label = f'2026年12月{start_day}日' + ('金曜日' if initial_target else '土曜日')
-    target_column = 1 if initial_target else 0
     page.get_by_role('button', name='表示期間').click()
     for _ in range(3):
         if page.get_by_role('button', name=day_label).count():
@@ -84,36 +108,15 @@ def read_grid(page, courts):
         page.unroute(url, capture_availability)
     page.get_by_role('button', name=f'表示期間 12/{start_day}').wait_for(timeout=15000)
     page.get_by_text('空き状況を読み込んでいます…').wait_for(state='hidden', timeout=15000)
-    data = page.evaluate(r'''() => {
-      const tables = [...document.querySelectorAll('table')];
-      const header = tables.find(t => t.querySelector('thead') && t.innerText.includes('時間'));
-      const grid = tables.find(t => t.querySelector('tbody tr td') && !t.querySelector('thead'));
-      if (!header || !grid) throw Error('calendar tables missing');
-      const names = [...header.querySelectorAll('thead tr')].at(-1).querySelectorAll('th,td');
-      const rows = [...grid.querySelectorAll('tbody tr')].map(tr => [...tr.querySelectorAll('td')].map(td => ({text: td.innerText.trim(), labels:[...td.querySelectorAll('[aria-label]')].map(x=>x.getAttribute('aria-label')), title:td.querySelector('[title]')?.getAttribute('title') || ''})));
-      const dates = [...header.querySelectorAll('thead tr:first-child th')].slice(1).map(x=>x.innerText.replace(/\s+/g,''));
-      return {names:[...names].map(x=>x.innerText.trim()), dates, rows};
-    }''')
-    if len(data['dates']) != 7 or data['dates'][target_column] != '土19':
-        raise ValueError('target date missing from calendar header: ' + repr(data['dates']))
-    first_column = 1 + target_column * len(courts)
-    if data['names'][first_column:first_column+len(courts)] != courts:
-        raise ValueError('unexpected court headers: ' + repr(data['names'][:1+len(courts)]))
-    slots = {}
-    for row in data['rows']:
-        if len(row) < first_column+len(courts) or not row[0]['text']:
-            raise ValueError('incomplete row')
-        time = row[0]['text'].replace(' ', '')
-        for court, cell in zip(courts, row[first_column:first_column+len(courts)]):
-            content = ' '.join(cell['labels']) + ' ' + cell['title']
-            if '空き枠' in content: status = 'available'
-            elif '予約済' in content: status = 'booked'
-            elif '予約不可' in content: status = 'unavailable'
-            else: raise ValueError('unknown slot: ' + repr(cell))
-            slots[f'{time} {court}'] = status
-    if len(slots) != 15 * len(courts) or {x.split()[0] for x in slots} != {f'{h:02}:00' for h in range(7, 22)}:
-        raise ValueError('unexpected calendar hours or count')
-    return slots
+    # The calendar is now a div grid, not a pair of HTML tables. The
+    # slot accessibility label includes the date, court, hour and status.
+    labels = page.locator(f'[aria-label^="{TARGET_LABEL} "]:visible')
+    labels.first.wait_for(timeout=15000)
+    return parse_slot_labels(
+        labels.evaluate_all("(slots) => slots.map(slot => slot.getAttribute('aria-label'))"),
+        courts,
+    )
+
 
 def eligible_slots(current, now):
     if now.date() != TARGET:

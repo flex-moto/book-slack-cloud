@@ -16,6 +16,30 @@ class ReserveOneTest(unittest.TestCase):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 monitor.validate_availability_response(body)
 
+    def test_div_grid_labels_match_exact_courts_hours_and_statuses(self):
+        courts = ['Aコート', 'Bコート']
+        labels = [f'12月19日(土) {court} {hour}:00 予約済'
+                  for court in courts for hour in range(7, 22)]
+        labels[0] = '12月19日(土) Aコート 7:00 空き枠'
+        labels[-1] = '12月19日(土) Bコート 21:00 予約不可'
+        slots = monitor.parse_slot_labels(list(reversed(labels)), courts)
+        self.assertEqual(len(slots), 30)
+        self.assertEqual(slots['07:00 Aコート'], 'available')
+        self.assertEqual(slots['08:00 Aコート'], 'booked')
+        self.assertEqual(slots['21:00 Bコート'], 'unavailable')
+
+        bad_cases = [
+            labels[:-1],  # missing
+            labels[:-1] + [labels[0]],  # duplicate, despite correct total
+            labels[:-1] + [labels[-1].replace('Bコート', 'Cコート')],
+            labels[:-1] + [labels[-1].replace('21:00', '22:00')],
+            labels[:-1] + [labels[-1].replace('予約不可', '読込中')],
+            labels[:-1] + [labels[-1].replace('12月19日(土)', '12月18日(金)')],
+        ]
+        for case in bad_cases:
+            with self.subTest(last=case[-1]), self.assertRaises(ValueError):
+                monitor.parse_slot_labels(case, courts)
+
     def test_expired_slots_are_not_reported(self):
         now = datetime(2026, 12, 19, 8, 0, tzinfo=monitor.JST)
         data = {'07:00 コートA': 'available', '08:00 コートA': 'available', '09:00 コートA': 'available'}

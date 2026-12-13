@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-10T23:00:51.697766+00:00",
+  "last_checked_at": "2026-12-13T23:00:58.341292+00:00",
   "articles": [
+    {
+      "title": "GPT-6.3 Astraリリース、「過去最高」の声！6.2を酷評した開発者も乗り換える理由",
+      "dlab_url": "https://daigovideolab.jp/blog/j8e4z3uzcmctzuztwoc3g",
+      "published": "2026-12-13",
+      "url": "https://daigovideolab.jp/blog/j8e4z3uzcmctzuztwoc3g",
+      "summary": "DラボがGPT-6.3 Astraの発表と評価を紹介する記事。OpenAIが米国時間12月11日に発表したGPT-6.3 Astraを、以前GPT-6.2 Astraを批判した開発者が「これまでで最高のモデル」と評価したことなどを取り上げる。資料では作業時間の比較や、Gemini 4 Neonが一部課題で上回った点なども紹介されている。",
+      "detail": "対象記事は「GPT-6.3 Astraリリース、「過去最高」の声！6.2を酷評した開発者も乗り換える理由」(Dラボ、2026-12-13公開)。資料によると、OpenAIは米国時間12月11日（日本時間12月12日未明）にGPT-6.3 Astraを発表し、GPT-6.2 Astra・Sol（米国時間11月17日発表）から24日後の更新とされる。以前GPT-6.2を批判した開発者@theoは6.3を「これまでで最高のモデル」と評価し、本人の比較では作業合計は1時間27分で、Claude Opus 5.5の半分以下だったとされる。速さの理由として、テストの実行をコード修正がまとまってから行うなどの作業の進め方が挙げられている。一方、コードレビューでのもっともらしい誤指摘が残る点や、特定のコード削減課題ではGemini 4 Neonが上回った点も触れられている。Every のレビューでは、一晩任せる仕事ではFable 5.2の評価が高いとされる。資料は本文の一部のみで、料金や詳細な提供条件は確認できない。",
+      "collected_at": "2026-12-13T23:00:58.341292+00:00"
+    },
     {
       "title": "【News】Tibo氏がリセット完了と翌日の再リセットを予告",
       "dlab_url": "https://daigovideolab.jp/blog/z44i1wfbr7qwbu0l3kmkrr",

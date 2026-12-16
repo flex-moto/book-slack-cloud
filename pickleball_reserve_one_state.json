@@ -1,8 +1,8 @@
 {
   "asics": {
     "07:00 Aコート": "available",
-    "08:00 Aコート": "booked",
-    "09:00 Aコート": "booked",
+    "08:00 Aコート": "available",
+    "09:00 Aコート": "available",
     "10:00 Aコート": "available",
     "11:00 Aコート": "available",
     "12:00 Aコート": "booked",
@@ -23,7 +23,7 @@
     "12:00 Bコート": "booked",
     "13:00 Bコート": "booked",
     "14:00 Bコート": "booked",
-    "15:00 Bコート": "booked",
+    "15:00 Bコート": "available",
     "16:00 Bコート": "booked",
     "17:00 Bコート": "booked",
     "18:00 Bコート": "booked",

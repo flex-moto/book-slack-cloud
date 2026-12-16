@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-16T00:29:44.577412+00:00",
+  "last_checked_at": "2026-12-16T23:00:51.889712+00:00",
   "articles": [
+    {
+      "title": "もはや人間が操作するより速い！AIが爆速PC操作してくれるOpenAIのSkydiveが異次元すぎる",
+      "dlab_url": "https://daigovideolab.jp/blog/gdwq9q7j74tjfedxp8o7dr",
+      "published": "2026-12-16",
+      "url": "https://daigovideolab.jp/blog/gdwq9q7j74tjfedxp8o7dr",
+      "summary": "OpenAIが2026年12月14日（日本時間12月15日未明）に発表したMac向け新機能「Skydive」を紹介する記事。画面のライブ映像と音声を連続的にAIへ送る仕組みにより、スクショ撮影と数秒待ちが中心だった従来のPC操作より反応が速くなるとされる。詳細な提供条件や料金は資料の抜粋内で確認できる範囲に限る。",
+      "detail": "対象はDラボのブログ記事（2026-12-16公開）。資料は冒頭の3行まとめ、導入部、クレジット消費の目安に関する抜粋のみで、本文全体は確認できていない。確認できる内容：OpenAIが米国時間2026年12月14日に発表したSkydiveはMacの画面をAIが直接操作する新機能で、画面のライブ映像と音声を連続でAIへ送ることで、従来のスクリーンショット撮影と数秒の待機を繰り返す方式より反応が大幅に速くなるとされる。記事は従来のPC操作AIが遅く使われなくなった例に触れ、Skydiveがそれを変えようとしていると位置づける。抜粋にはクレジット消費の目安（Defaultは50クレジット/分、Fastestは500クレジット/分、1時間あたりそれぞれ3,000、30,000クレジットと記載）もあるが、プラン条件の詳細は抜粋内では十分確認できない。一次出典としてはOpenAI「Meet Skydive」やOpenAI Help Center等が引用されているが、今回の資料ではそれらの本文は確認していないため、source_urlは対象Dラボ記事URLとした。",
+      "collected_at": "2026-12-16T23:00:51.889712+00:00"
+    },
     {
       "title": "GPT-6.3 Astraリリース、「過去最高」の声！6.2を酷評した開発者も乗り換える理由",
       "dlab_url": "https://daigovideolab.jp/blog/j8e4z3uzcmctzuztwoc3g",

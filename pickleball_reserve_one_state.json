@@ -1,6 +1,5 @@
 {
   "asics": {
-    "07:00 Aコート": "available",
     "08:00 Aコート": "available",
     "09:00 Aコート": "booked",
     "10:00 Aコート": "booked",
@@ -15,7 +14,6 @@
     "19:00 Aコート": "booked",
     "20:00 Aコート": "available",
     "21:00 Aコート": "available",
-    "07:00 Bコート": "booked",
     "08:00 Bコート": "booked",
     "09:00 Bコート": "available",
     "10:00 Bコート": "booked",
@@ -32,7 +30,6 @@
     "21:00 Bコート": "booked"
   },
   "toyosu": {
-    "07:00 コートA": "booked",
     "08:00 コートA": "booked",
     "09:00 コートA": "booked",
     "10:00 コートA": "booked",
@@ -47,8 +44,7 @@
     "19:00 コートA": "booked",
     "20:00 コートA": "booked",
     "21:00 コートA": "booked",
-    "07:00 コートB": "booked",
-    "08:00 コートB": "available",
+    "08:00 コートB": "unavailable",
     "09:00 コートB": "booked",
     "10:00 コートB": "booked",
     "11:00 コートB": "booked",
@@ -62,7 +58,6 @@
     "19:00 コートB": "booked",
     "20:00 コートB": "booked",
     "21:00 コートB": "booked",
-    "07:00 コートC": "booked",
     "08:00 コートC": "booked",
     "09:00 コートC": "booked",
     "10:00 コートC": "booked",
@@ -77,7 +72,6 @@
     "19:00 コートC": "booked",
     "20:00 コートC": "booked",
     "21:00 コートC": "booked",
-    "07:00 コートD": "unavailable",
     "08:00 コートD": "booked",
     "09:00 コートD": "booked",
     "10:00 コートD": "booked",

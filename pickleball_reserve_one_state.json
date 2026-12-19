@@ -1,28 +1,22 @@
 {
   "asics": {
-    "18:00 Aコート": "booked",
     "19:00 Aコート": "booked",
     "20:00 Aコート": "available",
     "21:00 Aコート": "available",
-    "18:00 Bコート": "booked",
     "19:00 Bコート": "booked",
     "20:00 Bコート": "booked",
     "21:00 Bコート": "booked"
   },
   "toyosu": {
-    "18:00 コートA": "booked",
     "19:00 コートA": "booked",
     "20:00 コートA": "booked",
     "21:00 コートA": "booked",
-    "18:00 コートB": "booked",
     "19:00 コートB": "booked",
     "20:00 コートB": "booked",
     "21:00 コートB": "booked",
-    "18:00 コートC": "unavailable",
     "19:00 コートC": "booked",
     "20:00 コートC": "booked",
     "21:00 コートC": "booked",
-    "18:00 コートD": "booked",
     "19:00 コートD": "booked",
     "20:00 コートD": "booked",
     "21:00 コートD": "booked"

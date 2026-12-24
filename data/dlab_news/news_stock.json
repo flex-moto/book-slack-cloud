@@ -1,7 +1,187 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-21T06:24:57.966971+00:00",
+  "last_checked_at": "2026-12-24T23:00:56.433166+00:00",
   "articles": [
+    {
+      "title": "Claude Opus 5.6・Sonnet 5.6リリース！価格据え置きで何が変わった？3D設計・他社比較・旧モデルに切り替わる安全対策まで総まとめ",
+      "dlab_url": "https://daigovideolab.jp/blog/ig238ebmkshmsnn18p4i7",
+      "published": "2026-12-22",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "summary": "DラボのブログはAnthropicのClaude Opus 5.6・Sonnet 5.6の同時公開（2026年12月21日米国時間）を解説する記事。5.5比で「見る・組み立てる・動かして確かめる」作業の性能向上が中心とされ、安全対策は保守的で価値ある作業を妨げうると公式が認めている点も紹介されている。",
+      "detail": "対象記事: Claude Opus 5.6・Sonnet 5.6リリースの解説（公開日2026-12-22）。資料の範囲では、米国時間2026年12月21日（日本時間22日未明）にAnthropicが両モデルを同時公開したこと、前世代（Opus 5.5）と比べて「見る・組み立てる・動かして確かめる」作業が伸びたこと、そして公式が安全対策は保守的で価値ある作業を妨げうると認めていることが確認できる。記事の見出しには価格据え置き、3D設計、他社比較、旧モデルへの切り替わる安全対策が含まれるが、資料の抜粋では具体的な価格や数値、他社比較の詳細は確認できない。一次出典として記事内に引用されているのはAnthropic公式発表ページ、システムカード、公式changelog、Models overview、API料金ページ。ただし資料は抜粋のため、本文全体の検証は不十分。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】Basis Studio、仮想の地下鉄30年運営を競う「Subway Bench」を公開、GPT-6.3 Astraが首位",
+      "dlab_url": "https://daigovideolab.jp/blog/yytdtows9q1s12tcgvh60i",
+      "published": "2026-12-21",
+      "url": "https://studio.getbasis.ai/research/subway-bench",
+      "summary": "Basis Studioが、AIエージェントの長期的な判断力を測るベンチマーク「Subway Bench」を公開。実在のニューヨーク市地下鉄をモデルにした仮想路線網で30年間の運営成績を競わせ、20種類のAIモデルを比較。総合1位はOpenAIの「GPT-6.3 Astra」。",
+      "detail": "対象記事はDラボによる速報で、Basis Studioの公式Xスレッドと研究ページ（studio.getbasis.ai/research/subway-bench）の内容を紹介しています。ベンチマークは、乗車数と財務・修繕の健全さを競う仮想の地下鉄運営テストです。総合結果では、1位がOpenAIのGPT-6.3 Astra（調整済み1日519万回）、2位がAnthropicのFable 5.2（472万回）、3位がGoogleのGemini 4 Neon（443万回）でした。首位モデルは路線の再編や夜間工事への切り替え、値下げ実験の早期終了などを行ったとされ、失敗や利用者への波及効果も判断材料になっています。記事の抜粋にある表は一部のみで、評価の詳細な条件は一次資料で確認が必要です。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】AIで動物の鳴き声を解析する研究が進展、会話の可能性と倫理上の懸念",
+      "dlab_url": "https://daigovideolab.jp/blog/xy5dz7g05gspwdmte9q4qd",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/xy5dz7g05gspwdmte9q4qd",
+      "summary": "AIで動物の発声を解析する研究が進み、倫理上の懸念も議論されているというDラボの記事。Bloombergはカラスなどの意思疎通の手掛かりを探る動向を紹介したが、人間と動物の双方向会話の実現や時期は確認されていない。関連研究のNatureLM-audioも鳴き声の意味の完全な翻訳は実証していない。",
+      "detail": "対象はDラボの記事「【News】AIで動物の鳴き声を解析する研究が進展、会話の可能性と倫理上の懸念」。研究者はAIで多数の動物の発声を解析し、カラスなどの意思疎通を理解する手掛かりとなるパターンを探している。BloombergのMorgan Meakerは人間と動物の関係が変化する可能性に言及した。研究者らはプライバシー、動物の搾取、発見の利用方法について倫理上の懸念を示している。「意思疎通に近づいている」という表現は報道・番組紹介上の見立てとされ、双方向会話の実現や時期は確認されていない。関連研究としてEarth Species ProjectのNatureLM-audioが挙げられ、種の分類や鳴き声の検出などに使えると説明されているが、鳴き声の意味の完全な翻訳は実証されていない。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】GeminiにWi-Fiの改善を依頼し速度が倍以上に、X投稿者が自宅での体験を紹介",
+      "dlab_url": "https://daigovideolab.jp/blog/vnq35nmvb3c31udg05sg74",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/vnq35nmvb3c31udg05sg74",
+      "summary": "2026年12月7日、はむさんど. / Hamu3nd氏がXで、AIのGeminiに相談してWi-Fi速度が倍以上になったという体験を投稿したと紹介する記事。投稿画像では下り実効速度が623.4 Mbpsへ向上したとされるが、個人の報告で、他環境での効果や独立検証は確認できないと整理している。",
+      "detail": "対象はDラボの記事「GeminiにWi-Fiの改善を依頼し速度が倍以上に、X投稿者が自宅での体験を紹介」（公開日2026-12-21）。概要によると、投稿者は2026年12月7日にGeminiへ相談してWi-Fi速度改善を試した体験を投稿した。投稿画像では下り実効速度が623.4 Mbpsへ向上したとされるが、個人の報告であり、他環境での効果や独立検証は確認できないとされる。資料では、チャンネルと幅の変更、DNSのCloudflare設定への変更、OFDMAを試して元に戻したことが挙げられている。ただし、どの変更がどれだけ寄与したかは不明で、DNS変更が通信速度そのものを上げるとは限らないと注意している。後続投稿では、AIに設定を相談する際の指示文が紹介された。内容は、変更前後の測定と悪化時の差し戻し、ルーターの再起動や更新前の確認、認証情報を平文で出力させないことなど。測定条件や効果の詳細は資料の切れ目で確認できない部分がある。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】OpenAI、ChatGPT_PlusとProの継続特典を準備か　節目でクレジット付与",
+      "dlab_url": "https://daigovideolab.jp/blog/urvtd8q7iblls69f19bhrg",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/urvtd8q7iblls69f19bhrg",
+      "summary": "OpenAIが個人向けChatGPT PlusとProの契約者向けに、継続利用の特典制度「Persimmon」を準備していると報じられたという記事。継続利用のマイルストーン到達や有料更新に応じてボーナスクレジットを贈る仕組みで、公開時期・対象アカウント・月額割引の有無は未確認とされている。",
+      "detail": "対象はDラボの記事（2026-12-21公開）で、元情報としてTestingCatalogの報道を引用している。報道によると、OpenAIは個人向けPlus・Pro契約者向けのロイヤルティプログラム「Persimmon」を準備中とされる。継続利用の節目（マイルストーン）到達や有料更新に応じてボーナスクレジットを付与する仕組みとされる。解約手続きの途中で「間もなく届くギフト」を案内する画面のプレビューが見つかったと記載されているが、それは報道上のプレビューであり、正式公開を示すものではない。公開時期、利用できるアカウント、月額料金の割引の有無は未確認と明記されている。本要約は資料に記載された範囲に限定し、それ以上の推測は含まない。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】Claude Codeが作品の画面再現を拒否との投稿、著作権に関する制限の真偽は未確認",
+      "dlab_url": "https://daigovideolab.jp/blog/tw1qxx9ppha6408j85ssf",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/tw1qxx9ppha6408j85ssf",
+      "summary": "Claude Codeが著作権のある作品の画面再現を拒否したとのSNS投稿が出た、という記事。公式利用規約は第三者の知的財産権侵害を禁止しているが、投稿が挙げる非表示の指示文の真偽や適用範囲は未確認と整理している。",
+      "detail": "対象はDラボの記事（2026-12-21公開）。投稿者M1は、Claude Codeに「Star Trek」のコンピューター画面をHTMLで作らせようとして拒否されたと主張し、その規則の引用も拒否されたと述べたとされる。別の会話では規則が引用されたとも主張している。投稿が挙げる制限対象は、著作権のある小道具や場面の3Dモデル化、キャラクターのアニメーション、ゲーム再現、元の絵や文章を使ったウェブサイトの複製など。Anthropicの公式利用規約（2026年12月8日発効）は第三者の知的財産権侵害を禁止している。記事は、投稿の指示文が実在のシステム指示かどうかは検証されておらず、全ユーザーへの適用も断定できないとしている。配布パッケージ内の記述の版ごとの変化が報告されているが、毎回AIに渡されるかどうかや開始時期は不明とする。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】ByteDanceが動画生成AI「Seedance_2.6」を発表、2種類の特徴と提供状況",
+      "dlab_url": "https://daigovideolab.jp/blog/rjde2o03kzr0ypf63rqoomf",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/rjde2o03kzr0ypf63rqoomf",
+      "summary": "ByteDanceが動画生成モデル「Seedance 2.6」を発表したというDラボのニュース記事。Volcano Engineの発表としてFlagshipとFlashの2種類があり、ネイティブ4Kは上位版とされる。提供状況も扱う。",
+      "detail": "対象はDラボの記事「【News】ByteDanceが動画生成AI「Seedance_2.6」を発表、2種類の特徴と提供状況」（2026-12-21公開）。提供された抜粋では、ByteDanceが動画生成モデル「Seedance 2.6」を発表したこと、Volcano Engineの発表ではFlagshipとFlashの2種類があること、ネイティブ4Kは上位版に関するものとされていることが確認できる。ただし抜粋は途中で切れており、各モデルの詳細な仕様、価格、具体的な提供地域や提供開始日は資料から確認できないため要約に含めていない。引用元としてCapCut関連ページやBytePlusのモデル情報ページなどが挙げられているが、本記事の一次出典としての明確な指定は抜粋内になく、対象DラボURLを出典として扱う。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】Google DeepMind、高速性と効率を高めた新AIモデル「Gemini Helium」を発表、Geminiアプリなどで順次提供",
+      "dlab_url": "https://daigovideolab.jp/blog/q3y9walnlfsbjk06l91ji",
+      "published": "2026-12-21",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "summary": "Google DeepMindは2026年12月18日、高速性と効率を重視したAIモデル「Gemini Helium」を発表した。前世代より少ない出力で高い知能を発揮するとされ、AIエージェントの標準モデルとして順次提供される。標準設定では出力トークン数を40%以上減らしつつ、前世代Hydrogenと同等の最高知能スコアを記録したという。",
+      "detail": "対象はDラボの記事（2026-12-21公開）。記事によると、Google DeepMindは2026年12月18日に「Gemini Helium」を発表。高速性と効率を重視し、前世代より少ない出力で高い知能を示すとされる。開発者向けAPIや企業向けサービスに加え、Geminiアプリでは新機能「Gemini agent」の標準モデルとなる。ソフトウェア開発の補助や大量資料の整理など連続作業で高い精度を示したと発表されている。標準設定で出力トークンを40%以上減らしつつ、前世代Hydrogenと同等の最高知能スコアを記録したとされる。開発者向けに思考レベル「minimal」が再び用意され、軽量モデルFlashからの移行に言及がある。安全面では、生物分野の悪用リスクや不正な指示への耐性を高めたと説明されている。これらは記事中の発表内容の要約であり、性能の詳細は一次情報で確認が必要。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】Higgsfieldが48時間の映像制作イベントを予告、賞金総額は50万ドル",
+      "dlab_url": "https://daigovideolab.jp/blog/iey9gb3j0leqx2ndrtimx",
+      "published": "2026-12-21",
+      "url": "https://x.com/higgsfield_ai/status/2129319978109374855",
+      "summary": "Higgsfield AIが、48時間で映像作品を制作するイベント「Higgsfield RUN:TIME Hackathon」の開催を予告したという記事。賞金総額は50万ドルで、計55賞のうち5名に各5万ドルが贈られる。作品は45〜90秒で、テーマはイベント開始時に発表される秘密の課題。応募は作品をXに投稿してリンクを提出する形式。具体的な開催日時は今回の投稿では示されていない。",
+      "detail": "対象記事はDラボのニュース記事（2026-12-21公開）で、Higgsfield AIの投稿（x.com/higgsfield_ai/status/2129319978109374855）を引用しています。資料で確認できる内容は次の通りです。・イベント名：Higgsfield RUN:TIME Hackathon・制作時間：48時間・賞金総額：50万ドル（$500,000）、計55賞のうち5名に各5万ドル・作品の長さ：45〜90秒・テーマ：イベント開始時に発表される秘密の課題・応募方法：作品をXに投稿し、そのリンクを提出。・開催日時は今回の投稿では示されていない。記事は開催予告の段階であり、参加条件や詳細は今後の発表で変わる可能性がある。資料に含まれない詳細は補っていない。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】ChatGPTやCodexで「gpt-6.3-astra」が別モデルへ振り分けられる疑惑が相次ぐ、OpenAI公式説明は未確認",
+      "dlab_url": "https://daigovideolab.jp/blog/h401sy7crlfciwcm2rfxzt",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/h401sy7crlfciwcm2rfxzt",
+      "summary": "2026年12月中旬〜20日、ChatGPT Team/Pro・Codexの有料利用者から、gpt-6.3-astraを選んでも別モデル（gpt-5.6-luna）で応答しているとの報告がX・GitHub・フォーラムで相次いだ。2026年12月21日時点でOpenAIの公式説明は確認されていない。",
+      "detail": "対象はDラボの記事（2026-12-21公開）。記事は、有料のChatGPT Team/ProおよびCodexの利用者から、選択モデルと別のモデルが裏で応答しているとの報告が複数の場で出ていると伝える。報告では、gpt-6.3-astraを選んでも警告なしにgpt-5.6-lunaへ振り分けられたとされるが、これは利用者の報告・推測の段階で、記録された挙動と推測を切り分けて見る必要があるとしている。OpenAIのステータスページには2026年12月13〜20日の障害記録があるものの、モデル差し替えや無告知ルーティングに言及した発表は確認されていない。フォーラムで引用された自動サポートAIの返信は、利用枠が残っていても一時的にアクセスが制限される場合があるという一般的説明であり、モデル差し替えを公式に認めたものではない。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】OpenAI、映像を見ながら会話できる音声モデル「GPT-Live-1.2」を発表",
+      "dlab_url": "https://daigovideolab.jp/blog/fbz5081x9ikypynrc16b8f",
+      "published": "2026-12-21",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "summary": "OpenAIが、聞く・話す・見るを同時に行うフルデュプレックス対応の音声モデル「GPT-Live-1.2」を発表したとDラボが紹介する記事。有料プランのChatGPTではライブ動画や画面共有に使え、API（開発者向け接続窓口）でも提供される。ライブ動画利用時の誤り（素早い動きの見逃し、小さな文字の読み違いなど）の可能性も明記されている。",
+      "detail": "対象はDラボの記事「【News】OpenAI、映像を見ながら会話できる音声モデル「GPT-Live-1.2」を発表」（2026-12-21公開）。資料に確認できる内容は次の通り。(1) 聞く・話す・見るを同時に行うフルデュプレックス方式の音声モデルであること。(2) 有料プランのChatGPTでライブ動画や画面共有に使えること。(3) 開発者向けAPIでも提供されること。(4) Plus・Pro・Business・Enterpriseでは「GPT-Live-1.2」、Free・Goでは「GPT-Live-1.2 Quip」が標準音声モデルになること。(5) 声の選択肢がChatGPTで15種類、APIで10種類追加されたこと。(6) ライブ動画利用時に素早い動きの見逃しや小さな文字の読み違いが起こり得ること。資料は記事の抜粋のみで、詳細な性能や提供時期の全体像は確認できない。一次出典としてOpenAIの発表ページ（openai.com/index/introducing-gpt-live-1-2）とデプロイ安全性ページ（deploymentsafety.openai.com/gpt-live-1-2）が記事内に引用されている。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】Google、Gemini搭載のメガネ型端末を発売",
+      "dlab_url": "https://daigovideolab.jp/blog/eaf1uwjtyvo43xuwhavr",
+      "published": "2026-12-21",
+      "url": "https://x.com/GeminiApp/status/2131049150938845451",
+      "summary": "Googleは、AI「Gemini」を手を使わずに使えるメガネ型端末が店頭に並び始めたと発表した。Gentle Monsterなど3社と提携し、70以上の言語の翻訳や道案内に対応すると紹介されている。価格や販売地域は今回の投稿では確認できない。",
+      "detail": "対象はDラボの記事「【News】Google、Gemini搭載のメガネ型端末を発売」(公開日2026-12-21)。記事の概要部分に基づく要約で、元投稿はGeminiApp公式のX投稿(引用元として明記)。記載内容: 手を使わずに使えるGemini搭載メガネ型端末が店頭に並び始めたこと、Gentle Monsterなど3社との提携、70以上の言語の翻訳と道案内への対応。価格と販売地域は今回の投稿では確認できないと記事に明記されている。記事本文の詳細レポート部分は画像リンクのみで、追加情報は確認できない。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】プログラミング支援AI「OpenCode」が「DeepSeek V4.1 Flash 1214」を期間限定で無料提供",
+      "dlab_url": "https://daigovideolab.jp/blog/e4uoze1m30nnsz7sf819ye",
+      "published": "2026-12-21",
+      "url": "https://x.com/opencode/status/2132808706794668426",
+      "summary": "プログラミング支援AI「OpenCode」で、AIモデル「DeepSeek V4.1 Flash 1214 Free」が期間限定で無料提供されている。入力データは保持せず学習にも使わない方針(ゼロリテンション)とされる。無料枠はOpenCode上での利用に限られ、終了時期は明示されていない。",
+      "detail": "対象はDラボの記事「【News】プログラミング支援AI「OpenCode」が「DeepSeek V4.1 Flash 1214」を期間限定で無料提供」(2026-12-21公開)。資料によると、OpenCode上でDeepSeek V4.1 Flash 1214 Freeが期間限定で無料提供されている。無料版でも入力データを保持せず、モデルの学習に使わない方針が明記されている。無料枠の利用はOpenCode上での操作に限られ、外部ツールなどから使う場合は有料モデルまたは定額プランが必要とされる。無料提供の終了時期、利用回数の上限、性能や速度の実測値は資料では確認できない。OpenCode Consoleは開発チームが動作確認したモデルを提供する仕組みとして案内されているが、利用は任意とされる。一次出典として、X上のOpenCode公式投稿と公式ドキュメント(opencode.ai/docs/console/models/)が引用元に挙げられている。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】自撮り動画の瞳に映る画面をAIで読めるか、検証映像とその限界",
+      "dlab_url": "https://daigovideolab.jp/blog/bax6usvopjdel42jyxsgzd",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/bax6usvopjdel42jyxsgzd",
+      "summary": "海外ユーザーがAIのGPT-6.3 Astraで、自撮り動画の瞳に映る文字を推定する検証画面を公開した。候補は CORE、CAVE、LATE、CASE などに分かれ、表示上の確信度は3〜11%と低い。紹介者のチャエン氏も「当てずっぽう」と説明しており、実際の画面の文字と一致したかは確認できていない。",
+      "detail": "対象はDラボの記事「自撮り動画の瞳に映る画面をAIで読めるか、検証映像とその限界」（2026-12-21公開）。紹介されているのは、Yev Marusenko（@DoctorYev）氏が公開した、GPT-6.3 Astraを使って瞳の反射からノートPCの文字を推定する検証画面。推定候補は CORE、CAVE、LATE、CASE に分かれ、表示上の確信度は3〜11%と低い。映像には推測を「simulated」と示す表示がある。チャエン氏は「当てずっぽう」と説明している。関連報道や投稿への補足では、読み取り精度や前提条件への疑問が示されている。また、Xのコミュニティノートや専門家は、通常の映像で通常サイズの文字やパスワードを読み取れるかについて懐疑的な見方を示していると記載されている（記事本文は途中で切れており、詳細は未確認）。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】Meta FAIR、fMRIから映画の映像・音声・会話の大意を再構成する「Brain Perception Decoder」を発表",
+      "dlab_url": "https://daigovideolab.jp/blog/9oxlw0wphaund0oq4z37nl",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/9oxlw0wphaund0oq4z37nl",
+      "summary": "Meta FAIRが、約30秒のfMRI記録から映画の映像・音声・会話の大意を同時に再構成するAIモデル「Brain Perception Decoder」を発表したことを紹介する記事。多くの指標で既存モデルを上回るが、再現は場面設定や会話の要点といった大意にとどまる。デモは非商用研究限定。",
+      "detail": "対象はDラボの記事「【News】Meta FAIR、fMRIから映画の映像・音声・会話の大意を再構成する「Brain Perception Decoder」を発表」（2026-12-21公開）。資料に基づく要点: 約30秒のfMRIから映画の映像・音声・会話を同時に再構成する手法。8つの既存モデルと比較し、学習済み作品シリーズでは17指標中16指標、未学習映画では論文上17指標すべてで上回ったと報告。再現できるのは場面設定や会話の要点などの大意で、顔の一致、固有名詞、一字一句の複製はできない。仕組みは113,000時間の脳活動データで事前学習されたUniversal Brain Modelをファインチューニングし、特徴表現を予測してから映像・音声・テキストを生成する2段階。デモは非商用研究用途限定で、コード本体は論文採択後に公開予定。資料中の一次出典として、Meta AI デモページ（aidemos.atmeta.com）、GitHubリポジトリ、論文PDFが挙げられている。</detail>\n<parameter name=\"source_url\">https://aidemos.atmeta.com/brain-perception-decoder/",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】OpenAI、超知能の時代でも人間の理解を保つ方針を発表、完全な再帰的自己改善（RSI）は追求せず",
+      "dlab_url": "https://daigovideolab.jp/blog/7049vvx3x7dpfa6nzplzl8",
+      "published": "2026-12-21",
+      "url": "https://openai.com/index/preserving-human-understanding/",
+      "summary": "OpenAIは2026年12月14日、超知能の時代でも人間が理解し判断する主体性を守る方針を発表した。完全な再帰的自己改善（RSI）は目指さず、人間が審査する範囲での自動化にとどめ、説明力や内部解析などへの投資、セーフティケースへの人間の責任者による確認・宣誓を挙げている。社内の「RSI」チームは「Research Intelligence」に改称される。",
+      "detail": "対象はDラボの記事（2026-12-21公開）で、OpenAIの同名方針（openai.com/index/preserving-human-understanding/）を紹介している。要点は次のとおり。(1) AIに重要な判断を任せすぎると人間の独立した判断力が損なわれるおそれがあるため、効率低下や開発遅延があっても理解と主体性を守る立場を示した。(2) 説明力、内部解析、研究監督ツールなど5分野への投資を広げ、AIが作るものと人間が理解・検証できるものの差を測る指標が必要とした。(3) 安全性の根拠を示すセーフティケースに人間の責任者が確認・宣誓し、問題発生時の調査と修正の責任を負う体制を維持する。(4) 人間の評価なしにAIが次世代AIを設計・学習する完全なRSIは目指さない。人間の関与は必要条件であって十分条件ではないと留保している。(5) 社内の「RSI」チームを「Research Intelligence」へ改称する。(6) 人間が理解すべき対象や専門性の維持など未解決の問いも挙げ、業界への呼びかけを行っている。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】ACE_Musicが手元のパソコンで楽曲を作れるv1_Flashを公開",
+      "dlab_url": "https://daigovideolab.jp/blog/49pcg9chwfhiipb012bmpn",
+      "published": "2026-12-21",
+      "url": "https://x.com/acemusicAI/status/2131437607804391816?a=xL7SmSliGs6Y5doMWy8&s=19",
+      "summary": "ACE Musicが、手元のパソコンで楽曲を生成できるAIモデル「ACE Music v1 Flash」を公開したと紹介する記事。開発元によると8GBのGPUメモリから動作し、生成しながら音声を再生できる。モデルの重みは独自ライセンスで公開されている。",
+      "detail": "対象はDラボの記事「【News】ACE_Musicが手元のパソコンで楽曲を作れるv1_Flashを公開」（2026-12-21公開）。資料に基づく要点は次の通り。(1) ACE Music v1 Flashは手元のPC内で楽曲を生成できるAIモデルで、開発元によると8GBのGPUメモリから動作する。(2) 指示文と任意の歌詞から、最大10分・30言語の歌唱や楽器演奏を含む楽曲を生成できるとされる。(3) 曲の完成を待たず生成しながら音声を再生する仕組みがある。(4) 開発元のベンチマークでは、重み公開モデルの中で高い品質と指示への追従性を示したと報告されている。(5) プログラムコードはApache License 2.0だが、学習済みの重みには独自ライセンスが適用される。公式サイトacemusic.aiではインストール不要で試用できるとされる。資料に含まれる一次出典としてX投稿、GitHub、Hugging Faceのリンクが挙げられている。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】AIに大学の課題を代行させ準学士号を取得と報告、大学は規則違反で審査",
+      "dlab_url": "https://daigovideolab.jp/blog/3cgrnv32hnmwklnnuj6e1d",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/3cgrnv32hnmwklnnuj6e1d",
+      "summary": "OpenAIのエンジニア、ウォルツ氏はAIエージェントに米国の認定オンライン大学（Newlane University）の課題を代行させ、勉強時間ゼロで準学士号を取得したと報告した。口頭試問もAIの回答を読み上げて通過したという。大学側は規則違反として学術評議会で審査中としている。",
+      "detail": "対象はDラボの記事（2026-12-21公開）。記事は、GIGAZINE、The New York Times寄稿（2026年12月14日付）、The Economic Timesの報道をもとにしている。資料によると、ウォルツ氏は2025年5月から2026年9月にかけて22科目をAIエージェントに代行させ、22回のビデオ通話を含む口頭試問も本人が参加してAIの回答を読み上げて通過したと報告している。費用は1500ドル（The Economic Times経由）。9月に学位記を受領し、11月の告白後に大学が規則違反と明言、学術評議会による審査対象になっている。学長は学業誠実性規則への違反を指摘したとされる。勉強時間ゼロや不正が一度も指摘されなかったことは本人の報告に基づく。他大学では監督者配置や対面議論の義務付けなどAI不正対策が始まっている例も紹介されている。記事は、オンライン教育では本人確認が難しく、同様の事例は他大学でもありうると指摘している。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】OpenAI、企業・研究機関向け新プログラム「OpenAI Voyager」と第一弾モデル「GPT-Ada」を発表",
+      "dlab_url": "https://daigovideolab.jp/blog/263733z3rzk2x7myt9rg0i",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/263733z3rzk2x7myt9rg0i",
+      "summary": "OpenAIが企業・研究機関向けの新プログラム「OpenAI Voyager」と第一弾モデル「GPT-Ada」を発表したと、Dラボが伝える記事。GPT-Adaは半導体設計やソフト開発などで初期結果が示される一方、提供は少数の提携先に限定され、安全性評価では一部で高いリスク区分に該当するとされる。",
+      "detail": "対象記事はDラボのニュース記事（2026-12-21公開）。要点: OpenAIは少数の提携先向けに「OpenAI Voyager」を開始し、第一弾モデル「GPT-Ada」をCodexやAPIなどで提供すると発表。半導体設計、GPU処理の最適化、ゲーム制作、ロボット操作、製品設計、ソフト開発などで初期実験結果が報告されているが、多くはOpenAIの初期テストや社内評価によるもの。安全性評価では、サイバーセキュリティで「Critical（重大）」、生物・化学能力とAI自己改善で「High（高）」の基準を満たしたと記載。詳細はシステムカードに掲載。招待制プレビューのため公開事例は現時点で限られ、一般開発者の一次投稿は確認できていないとされる。OpenAIは限定的な導入を通じて安全対策を磨く方針。資料は記事の抜粋で、一部は途中で切れているため、記載のない詳細は確認できていない。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
+    {
+      "title": "【News】Nano Banana 3の透過画像でスクロール演出のサイトを作るスキルを紹介",
+      "dlab_url": "https://daigovideolab.jp/blog/0yjcvna65tih7l9235bs0re",
+      "published": "2026-12-21",
+      "url": "https://daigovideolab.jp/blog/0yjcvna65tih7l9235bs0re",
+      "summary": "genevieveh@氏が、透過画像対応「Nano Banana 3」向けスキル「nano-banana-parallax」を紹介。IDEとGemini APIキーがあれば、一度の指示でスクロールによる奥行き（パララックス）演出のサイトを作れると投稿者は主張している。既定では写真中心のストーリー型サイトになる。",
+      "detail": "対象はDラボの記事「【News】Nano Banana 3の透過画像でスクロール演出のサイトを作るスキルを紹介」（2026-12-21公開）。記事の概要として、genevieveh@氏の投稿とGemini DemoLabリポジトリが引用元に挙げられている。要点は次のとおり。(1) 透過画像対応のスキル「nano-banana-parallax」が紹介されている。(2) 任意のIDE（開発ソフト）とGemini APIキー（認証用の鍵）があれば、一度の指示でスクロール演出付きサイトを作れるというのは投稿者の主張である。(3) Geminiチームのリポジトリでは、画像を異なる速度で動かす多層2.5Dパララックス演出の写真中心サイト向けと説明されている。(4) 既定では写真中心のストーリー型サイトを作り、決済などの追加ページは別途依頼できるとされる。本文は途中で切れており、詳細な手順や料金・提供条件は確認できない。",
+      "collected_at": "2026-12-24T23:00:56.433166+00:00"
+    },
     {
       "title": "TapNow「CreativeOS 2.0」のCanvas機能まとめ、複数キャンバスやマークアップ連鎖で制作が変わる",
       "dlab_url": "https://daigovideolab.jp/blog/o7ck8x4pvymymhqy7a3ybm",

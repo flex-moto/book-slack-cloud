@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-28",
-  "path": "02_読書メモ/炭水化物のすべて- 山本義徳.md",
+  "date": "2026-12-29",
+  "path": "Books/SAP担当者として活躍するためのERP入門.md",
   "book": {
-    "title": "炭水化物のすべて: 山本義徳 業績集１",
-    "author": "山本義徳",
-    "publisher": "",
-    "publish_date": "",
-    "desc": "",
-    "local_cover": "",
-    "remote_cover": "https://m.media-amazon.com/images/I/7185gp388IL._SX1024.jpg"
+    "title": "SAP担当者として活躍するためのERP入門",
+    "author": "久米正通, 村上均",
+    "publisher": "秀和システム",
+    "publish_date": "2024.3",
+    "desc": "企業の基幹業務を支えるERPの仕組みや機能、運用方法などをSAP S/4HANAを例にして、図解とともに解説する入門書。",
+    "local_cover": "/home/runner/work/book-slack-cloud/book-slack-cloud/data/Books/covers/9784798071350.webp",
+    "remote_cover": ""
   },
   "history_before": [
     "02_読書メモ/達人に学ぶSQL徹底指南書 第2版 初級者で終わりたくないあなたへ CodeZine BOOKS-ミック.md",
@@ -185,9 +185,10 @@
     "02_読書メモ/ポテトチップスと日本人　人生に寄り添う国民食の誕生- 稲田　豊史.md",
     "02_読書メモ/ケーキの切れない非行少年たち（新潮新書）- 宮口幸治.md",
     "Books/危機と克服. 上.md",
-    "Books/ユリウス・カエサル ルビコン以前 中.md"
+    "Books/ユリウス・カエサル ルビコン以前 中.md",
+    "02_読書メモ/炭水化物のすべて- 山本義徳.md"
   ],
-  "comment": "炭水化物って「太る原因」みたいに悪者扱いされがちだけど、本当のところをちゃんと知ってる人って意外と少ないですよね🍚 ボディビルダーとしても指導者としても知られる山本義徳さんが、この身近な栄養素に正面から向き合った一冊。なんとなくの知識をアップデートしたい人にぴったりです。",
+  "comment": "ERPって言葉は聞くけど実際どう動いてるの？という人にぴったりの一冊です📘 SAP S/4HANAを例に、企業の基幹業務がどう回っているのかを図解で丁寧に解説してくれるので、これからSAPに関わる人の最初の地図になってくれますよ。",
   "targets": [
     "primary",
     "secondary",

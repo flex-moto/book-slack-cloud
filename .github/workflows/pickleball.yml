@@ -7,7 +7,7 @@ on:
   workflow_dispatch:       # 手動実行 / 外部cronトリガ用
     inputs:
       force_shinagawa:
-        description: '互換用。品川は毎回、対象の半分と新規開放枠を自動確認'
+        description: '互換用。品川は毎回、受付中の全対象枠を自動確認'
         required: false
         default: ""
       force_ginza_monthly:

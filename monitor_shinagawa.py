@@ -12,9 +12,8 @@ SEIBU FAST SPORTS FIELD（品川プリンスホテル）ピックルボール �
   レスポンス全体が空の場合は失敗として前回状態を保持する。
 
 実行間隔:
-  15分毎に偶数時・奇数時の枠を交互に調べ、各枠を30分毎に確認する。
-  14日後の新規開放枠は開放後20分間、両方の回で調べる。
-  未確認の枠は前回の空き状態を保持する。
+  15分毎に受付中の全対象を確認する。利用開始の14日前の同時刻から
+  予約できるため、開放直後はその日を最初に調べる。
 
 依存: requests, jpholiday
 環境変数:
@@ -46,7 +45,7 @@ WEEKEND_HOURS_JST = list(range(12, 18))  # 土日祝: 12:00〜17:00開始
 BOOKING_LEAD = timedelta(days=14)  # 利用時刻のちょうど2週間前に開放される
 OPENING_MARGIN = timedelta(minutes=20)
 JST = ZoneInfo("Asia/Tokyo")
-REQUEST_INTERVAL = 3.0            # リクエスト間隔（秒）。1回約50件で429が出たため長めに取る
+REQUEST_INTERVAL = 3.0            # リクエスト間隔（秒）
 WINDOW_DAYS = 15                  # 受付ウィンドウ側で打ち切られるので広めでよい
 STATE_FILE = os.path.join(os.path.dirname(__file__),
                           "pickleball_shinagawa_state.json")
@@ -80,26 +79,36 @@ def target_hours(d):
     return WEEKEND_HOURS_JST if is_day_off(d) else TARGET_HOURS_JST
 
 
-def planned_slots(now_jst, parity):
-    """対象時刻を固定して取得と差分判定で共有する。parity=None は全枠。"""
+def planned_slots(now_jst):
+    """受付開始済みの未来枠。開放直後の日を先頭にする。"""
     latest = now_jst + BOOKING_LEAD
     slots = []
     for i in range(WINDOW_DAYS + 1):
         d = now_jst.date() + timedelta(days=i)
         for hour in target_hours(d):
             slot = datetime(d.year, d.month, d.day, hour, tzinfo=JST)
-            if not now_jst < slot <= latest:
-                continue
-            if parity is None or hour % 2 == parity or latest - slot <= OPENING_MARGIN:
+            if now_jst < slot <= latest:
                 slots.append(slot)
+    if slots and latest - slots[-1] <= OPENING_MARGIN:
+        opening_day = slots[-1].date()
+        slots.sort(key=lambda slot: slot.date() != opening_day)
     return slots
 
 
-def current_batch(now_jst):
-    parity = (now_jst.minute // 15) % 2
-    slots = planned_slots(now_jst, parity)
-    print(f"品川: batch={parity} planned={len(slots)}")
-    return slots
+def grid_queries(slots):
+    """実測で指定時刻の前後3時間を含む。日ごとに中央の対象時刻を指定する。"""
+    days = {}
+    for slot in slots:
+        days.setdefault(slot.date(), []).append(slot)
+    for day_slots in days.values():
+        pending = sorted(day_slots)
+        while pending:
+            # 対象時間が将来広がっても、前後3時間を超えた分は別途確認する。
+            midpoint = pending[0] + min((pending[-1] - pending[0]) / 2, timedelta(hours=3))
+            center = max(t for t in pending if t <= midpoint)
+            covered = [t for t in pending if abs(t - center) <= timedelta(hours=3)]
+            yield center, covered
+            pending = [t for t in pending if t not in covered]
 
 
 def _jst_to_utc_iso(d, hour_jst):
@@ -150,13 +159,15 @@ def scan_availability(slots=None):
 
     found = set()
     if slots is None:
-        slots = current_batch(datetime.now(JST))
+        slots = planned_slots(datetime.now(JST))
     checked = 0
     total_entries = 0   # 全レスポンス合計のdata件数（API遮断の検知用）
 
-    for slot_at in slots:
+    queries = 0
+    for slot_at, covered in grid_queries(slots):
+        queries += 1
         d, hour = slot_at.date(), slot_at.hour
-        want_prefix = f"{d.isoformat()}T{hour - 9:02d}"   # UTCの YYYY-MM-DDTHH
+        wanted = {_jst_to_utc_iso(d, t.hour): t.strftime("%Y-%m-%d %H:%M") for t in covered}
         body = _grid_body(session_ref, _jst_to_utc_iso(d, hour))
         for attempt in range(2):
             try:
@@ -172,24 +183,18 @@ def scan_availability(slots=None):
             until = record_rate_limit(retry_after)
             raise RuntimeError(f"TableCheck HTTP 429; checked={checked} slot={slot_at.isoformat()}; 再試行を停止 (Retry-After: {retry_after or '未提示'}, 待機期限: {datetime.fromtimestamp(until, JST).isoformat()})")
         r.raise_for_status()
-        data = (r.json().get("availability_grid") or {}).get("data")
-        # TableCheck は日付/条件により data を list 以外で返すことがある
-        # （例: 予約枠が未生成の日は dict {'menu_item_ids': [...]}、
-        # ときに文字列）。その場合は「この枠に空き情報なし」として扱い、
-        # 配列前提の走査でクラッシュ（'str' object has no attribute 'get'）
-        # させない。
-        if not isinstance(data, list):
-            data = []
-        checked += 1
+        grid = r.json().get("availability_grid") or {}
+        data = grid.get("data")
+        if grid.get("code") != "success" or not isinstance(data, list):
+            raise RuntimeError(f"品川 {d}: 空き情報の形式が不正 (code={grid.get('code')})")
+        checked += len(covered)
         total_entries += len(data)
         for ent in data:
-            if not isinstance(ent, dict):
-                continue
-            if (ent.get("t") == f"{want_prefix}:00:00Z"
-                    and ent.get("a") is True
+            if not isinstance(ent, dict) or not {"t", "a", "sc"} <= ent.keys():
+                raise RuntimeError(f"品川 {d}: 空き枠の形式が不正")
+            if (ent.get("t") in wanted and ent.get("a") is True
                     and ent.get("sc") == COURT_CATEGORY_ID):
-                found.add(f"{d.isoformat()} {hour:02d}:00")
-                break
+                found.add(wanted[ent["t"]])
         time.sleep(REQUEST_INTERVAL)   # APIへの負荷を抑える
 
     if checked == 0:
@@ -197,11 +202,11 @@ def scan_availability(slots=None):
     if total_entries == 0:
         # 全レスポンスが空 = API遮断や仕様変更の疑い。誤って「全滅」と
         # 記録して大量の🔴通知を出さないよう、このランは記録しない。
-        raise RuntimeError(f"全{checked}リクエストでdataが空（API遮断/仕様変更の疑い）")
+        raise RuntimeError(f"全{queries}リクエストでdataが空（API遮断/仕様変更の疑い）")
     if until:
         with open(RATE_LIMIT_FILE, "w", encoding="utf-8") as f:
             json.dump({}, f)
-    print(f"[{datetime.now()}] 品川scan: checked={checked} entries={total_entries} "
+    print(f"[{datetime.now()}] 品川scan: queries={queries} checked={checked} first={slots[0].date()} entries={total_entries} "
           f"空き={sorted(found)}", file=sys.stderr)
     return found
 
@@ -262,7 +267,7 @@ def main():
         return
 
     try:
-        slots = current_batch(datetime.now(JST))
+        slots = planned_slots(datetime.now(JST))
         current = scan_availability(slots)
     except Exception as e:
         print(f"[{datetime.now()}] 品川: 取得失敗のため通知・記録をスキップ: {e}",

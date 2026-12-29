@@ -1,10 +1,43 @@
 import os
 import unittest
-from unittest.mock import patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import ANY, Mock, call, patch
 import monitor_shinagawa as monitor
 
 
-class ShinagawaFailureTests(unittest.TestCase):
+class IsolatedCooldownTestCase(unittest.TestCase):
+    """リポジトリにコミットされた実際の待機状態にテストが左右されないようにする。"""
+
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        patcher = patch.object(monitor, "RATE_LIMIT_FILE",
+                               str(Path(directory.name) / "cooldown.json"))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+
+class ShinagawaFailureTests(IsolatedCooldownTestCase):
+    @patch.dict(os.environ, {"SHINAGAWA_FORCE": "1"})
+    @patch.object(monitor, "save_state")
+    @patch.object(monitor, "notify_slack")
+    @patch.object(monitor, "scan_availability")
+    def test_cooldown_skips_successfully_then_resumes(self, scan, notify, save):
+        with patch.object(monitor.time, "time", return_value=1000):
+            until = monitor.record_rate_limit(None)
+        with patch.object(monitor.time, "time", return_value=until - 1):
+            monitor.main()   # SystemExit にならない
+        scan.assert_not_called()
+        notify.assert_not_called()
+        save.assert_not_called()
+
+        scan.return_value = set()
+        with patch.object(monitor.time, "time", return_value=until), \
+                patch.object(monitor, "load_previous", return_value=set()):
+            monitor.main()
+        scan.assert_called_once()
+
     @patch.dict(os.environ, {"SHINAGAWA_FORCE": "1"})
     @patch.object(monitor, "save_state")
     @patch.object(monitor, "notify_slack")
@@ -55,6 +88,9 @@ class ShinagawaFailureTests(unittest.TestCase):
         response.json.return_value = {"availability_grid": {"data": [
             {"t": "2026-11-12T10:00:00Z", "a": True, "sc": monitor.COURT_CATEGORY_ID},
         ]}}
+        events = Mock()
+        events.attach_mock(post, "post")
+        events.attach_mock(sleep, "sleep")
         post.side_effect = [monitor.requests.exceptions.ReadTimeout, response]
         with patch.object(monitor, "datetime", wraps=datetime) as clock, \
                 patch.object(monitor, "WINDOW_DAYS", 0), \
@@ -64,7 +100,10 @@ class ShinagawaFailureTests(unittest.TestCase):
             self.assertEqual(monitor.scan_availability(), {"2026-11-12 19:00"})
         self.assertEqual(post.call_count, 2)
         self.assertEqual(post.call_args_list[0], post.call_args_list[1])
-        sleep.assert_any_call(3)
+        request = call.post(monitor.GRID_URL, headers=ANY, timeout=30, json=ANY)
+        self.assertEqual(events.method_calls, [
+            request, call.sleep(3), request, call.sleep(monitor.REQUEST_INTERVAL),
+        ])
 
     @patch.object(monitor.time, "sleep")
     @patch.object(monitor.requests, "Session")
@@ -106,7 +145,7 @@ class ShinagawaFailureTests(unittest.TestCase):
         with patch.object(monitor, "datetime") as clock, patch.object(monitor, "WINDOW_DAYS", 0):
             clock.side_effect = datetime
             clock.now.return_value = datetime(2026, 11, 12, 0, tzinfo=monitor.JST)
-            with self.assertRaisesRegex(RuntimeError, "429.*120"):
+            with self.assertRaisesRegex(RuntimeError, "429.*checked=0.*120"):
                 monitor.scan_availability()
         self.assertEqual(session.return_value.post.call_count, 1)
         sleep.assert_not_called()
@@ -142,7 +181,7 @@ class ShinagawaFailureTests(unittest.TestCase):
         self.assertFalse(any(x.startswith('2026-11-27') for x in bodies))
 
 
-class OpeningWindowTests(unittest.TestCase):
+class OpeningWindowTests(IsolatedCooldownTestCase):
     def at(self, *args):
         from datetime import datetime
         return datetime(*args, tzinfo=monitor.JST)

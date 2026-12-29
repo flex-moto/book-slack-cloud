@@ -50,6 +50,7 @@ WEEKEND_HOURS_JST = list(range(12, 18))  # 土日祝: 12:00〜17:00開始
 BOOKING_LEAD = timedelta(days=14)  # 利用時刻のちょうど2週間前に開放される
 OPENING_MARGIN = timedelta(minutes=20)
 JST = ZoneInfo("Asia/Tokyo")
+REQUEST_INTERVAL = 3.0            # リクエスト間隔（秒）。1回約50件で429が出たため長めに取る
 WINDOW_DAYS = 15                  # 受付ウィンドウ側で打ち切られるので広めでよい
 STATE_FILE = os.path.join(os.path.dirname(__file__),
                           "pickleball_shinagawa_state.json")
@@ -187,7 +188,7 @@ def scan_availability():
                         and ent.get("sc") == COURT_CATEGORY_ID):
                     found.add(f"{d.isoformat()} {hour:02d}:00")
                     break
-            time.sleep(1.5)       # APIへの負荷を抑える
+            time.sleep(REQUEST_INTERVAL)   # APIへの負荷を抑える
 
     if checked == 0:
         raise RuntimeError("1件もチェックできなかった")
@@ -256,6 +257,14 @@ def main():
         if (now_jst.minute // 15) % 2 == 1:
             print(f"[{datetime.now()}] 30分ゲート: このサイクルはスキップ")
             return
+
+    # 429後の待機中は想定内の見送りなので、失敗扱いにせず正常終了する
+    # （429を受けた回そのものは従来どおり失敗として記録される）
+    until = cooldown_until()
+    if time.time() < until:
+        print(f"[{datetime.now()}] 品川: TableCheck の429待機中のためスキップ "
+              f"({datetime.fromtimestamp(until, JST).isoformat()}まで)")
+        return
 
     try:
         current = scan_availability()

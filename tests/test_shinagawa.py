@@ -1,10 +1,43 @@
 import os
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import monitor_shinagawa as monitor
 
 
-class ShinagawaFailureTests(unittest.TestCase):
+class IsolatedCooldownTestCase(unittest.TestCase):
+    """リポジトリにコミットされた実際の待機状態にテストが左右されないようにする。"""
+
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        patcher = patch.object(monitor, "RATE_LIMIT_FILE",
+                               str(Path(directory.name) / "cooldown.json"))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+
+class ShinagawaFailureTests(IsolatedCooldownTestCase):
+    @patch.dict(os.environ, {"SHINAGAWA_FORCE": "1"})
+    @patch.object(monitor, "save_state")
+    @patch.object(monitor, "notify_slack")
+    @patch.object(monitor, "scan_availability")
+    def test_cooldown_skips_successfully_then_resumes(self, scan, notify, save):
+        with patch.object(monitor.time, "time", return_value=1000):
+            until = monitor.record_rate_limit(None)
+        with patch.object(monitor.time, "time", return_value=until - 1):
+            monitor.main()   # SystemExit にならない
+        scan.assert_not_called()
+        notify.assert_not_called()
+        save.assert_not_called()
+
+        scan.return_value = set()
+        with patch.object(monitor.time, "time", return_value=until), \
+                patch.object(monitor, "load_previous", return_value=set()):
+            monitor.main()
+        scan.assert_called_once()
+
     @patch.dict(os.environ, {"SHINAGAWA_FORCE": "1"})
     @patch.object(monitor, "save_state")
     @patch.object(monitor, "notify_slack")
@@ -142,7 +175,7 @@ class ShinagawaFailureTests(unittest.TestCase):
         self.assertFalse(any(x.startswith('2026-11-27') for x in bodies))
 
 
-class OpeningWindowTests(unittest.TestCase):
+class OpeningWindowTests(IsolatedCooldownTestCase):
     def at(self, *args):
         from datetime import datetime
         return datetime(*args, tzinfo=monitor.JST)

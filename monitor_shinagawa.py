@@ -12,18 +12,14 @@ SEIBU FAST SPORTS FIELD（品川プリンスホテル）ピックルボール �
   レスポンス全体が空の場合は失敗として前回状態を保持する。
 
 実行間隔:
-  ワークフロー自体は既存の15分毎cronに相乗りするが、30分間隔で十分なため
-  「時刻の分が 0-14 または 30-44 のときだけ実行」するゲートを持つ
-  （cron-job.org は毎回ほぼ同じ分に発火するため、実質1回おき=30分毎になる）。
-  環境変数 SHINAGAWA_FORCE が非空ならゲートを無視して必ず実行。
-  TableCheck は利用時刻のちょうど2週間前に枠を開放するため、14日後の対象枠が
-  開放される時刻の前後(OPENING_MARGIN)はゲートを外して15分毎に実行する。
+  15分毎に偶数時・奇数時の枠を交互に調べ、各枠を30分毎に確認する。
+  14日後の新規開放枠は開放後20分間、両方の回で調べる。
+  未確認の枠は前回の空き状態を保持する。
 
 依存: requests, jpholiday
 環境変数:
   SLACK_BOT_TOKEN    (必須) 既存と共用。chat.postMessage で投稿
   SLACK_CHANNEL_PB   (任意) 投稿先チャンネルID。未設定なら #reservation の C0BJ3ETJ1H7
-  SHINAGAWA_FORCE    (任意) 非空なら30分ゲートを無視して実行
 """
 
 import json
@@ -84,15 +80,26 @@ def target_hours(d):
     return WEEKEND_HOURS_JST if is_day_off(d) else TARGET_HOURS_JST
 
 
-def in_opening_window(now_jst):
-    """14日後の対象枠が開放される時刻の前後なら True。"""
-    slot_day = (now_jst + BOOKING_LEAD).date()
-    for hour in target_hours(slot_day):
-        opens = datetime(now_jst.year, now_jst.month, now_jst.day, hour,
-                         tzinfo=JST)
-        if abs(now_jst - opens) <= OPENING_MARGIN:
-            return True
-    return False
+def planned_slots(now_jst, parity):
+    """対象時刻を固定して取得と差分判定で共有する。parity=None は全枠。"""
+    latest = now_jst + BOOKING_LEAD
+    slots = []
+    for i in range(WINDOW_DAYS + 1):
+        d = now_jst.date() + timedelta(days=i)
+        for hour in target_hours(d):
+            slot = datetime(d.year, d.month, d.day, hour, tzinfo=JST)
+            if not now_jst < slot <= latest:
+                continue
+            if parity is None or hour % 2 == parity or latest - slot <= OPENING_MARGIN:
+                slots.append(slot)
+    return slots
+
+
+def current_batch(now_jst):
+    parity = (now_jst.minute // 15) % 2
+    slots = planned_slots(now_jst, parity)
+    print(f"品川: batch={parity} planned={len(slots)}")
+    return slots
 
 
 def _jst_to_utc_iso(d, hour_jst):
@@ -124,7 +131,7 @@ def record_rate_limit(retry_after):
     return until
 
 
-def scan_availability():
+def scan_availability(slots=None):
     """対象の空き枠を 'YYYY-MM-DD HH:MM' の集合で返す。"""
     until = cooldown_until()
     if time.time() < until:
@@ -142,53 +149,48 @@ def scan_availability():
     s = requests.Session()
 
     found = set()
-    now_jst = datetime.now(JST)
-    today = now_jst.date()
+    if slots is None:
+        slots = current_batch(datetime.now(JST))
     checked = 0
     total_entries = 0   # 全レスポンス合計のdata件数（API遮断の検知用）
 
-    for i in range(WINDOW_DAYS + 1):
-        d = today + timedelta(days=i)
-        hours = target_hours(d)
-        for hour in hours:
-            slot_at = datetime(d.year, d.month, d.day, hour, tzinfo=JST)
-            if not now_jst < slot_at <= now_jst + BOOKING_LEAD:
+    for slot_at in slots:
+        d, hour = slot_at.date(), slot_at.hour
+        want_prefix = f"{d.isoformat()}T{hour - 9:02d}"   # UTCの YYYY-MM-DDTHH
+        body = _grid_body(session_ref, _jst_to_utc_iso(d, hour))
+        for attempt in range(2):
+            try:
+                r = s.post(GRID_URL, headers=headers, timeout=30, json=body)
+                break
+            except requests.exceptions.Timeout:
+                if attempt:
+                    raise
+                print(f"品川: {d.isoformat()} {hour:02d}:00 の取得タイムアウト。1回再試行")
+                time.sleep(3)
+        if r.status_code == 429:
+            retry_after = r.headers.get("Retry-After")
+            until = record_rate_limit(retry_after)
+            raise RuntimeError(f"TableCheck HTTP 429; checked={checked} slot={slot_at.isoformat()}; 再試行を停止 (Retry-After: {retry_after or '未提示'}, 待機期限: {datetime.fromtimestamp(until, JST).isoformat()})")
+        r.raise_for_status()
+        data = (r.json().get("availability_grid") or {}).get("data")
+        # TableCheck は日付/条件により data を list 以外で返すことがある
+        # （例: 予約枠が未生成の日は dict {'menu_item_ids': [...]}、
+        # ときに文字列）。その場合は「この枠に空き情報なし」として扱い、
+        # 配列前提の走査でクラッシュ（'str' object has no attribute 'get'）
+        # させない。
+        if not isinstance(data, list):
+            data = []
+        checked += 1
+        total_entries += len(data)
+        for ent in data:
+            if not isinstance(ent, dict):
                 continue
-            want_prefix = f"{d.isoformat()}T{hour - 9:02d}"   # UTCの YYYY-MM-DDTHH
-            body = _grid_body(session_ref, _jst_to_utc_iso(d, hour))
-            for attempt in range(2):
-                try:
-                    r = s.post(GRID_URL, headers=headers, timeout=30, json=body)
-                    break
-                except requests.exceptions.Timeout:
-                    if attempt:
-                        raise
-                    print(f"品川: {d.isoformat()} {hour:02d}:00 の取得タイムアウト。1回再試行")
-                    time.sleep(3)
-            if r.status_code == 429:
-                retry_after = r.headers.get("Retry-After")
-                until = record_rate_limit(retry_after)
-                raise RuntimeError(f"TableCheck HTTP 429; checked={checked} slot={slot_at.isoformat()}; 再試行を停止 (Retry-After: {retry_after or '未提示'}, 待機期限: {datetime.fromtimestamp(until, JST).isoformat()})")
-            r.raise_for_status()
-            data = (r.json().get("availability_grid") or {}).get("data")
-            # TableCheck は日付/条件により data を list 以外で返すことがある
-            # （例: 予約枠が未生成の日は dict {'menu_item_ids': [...]}、
-            # ときに文字列）。その場合は「この枠に空き情報なし」として扱い、
-            # 配列前提の走査でクラッシュ（'str' object has no attribute 'get'）
-            # させない。
-            if not isinstance(data, list):
-                data = []
-            checked += 1
-            total_entries += len(data)
-            for ent in data:
-                if not isinstance(ent, dict):
-                    continue
-                if (ent.get("t") == f"{want_prefix}:00:00Z"
-                        and ent.get("a") is True
-                        and ent.get("sc") == COURT_CATEGORY_ID):
-                    found.add(f"{d.isoformat()} {hour:02d}:00")
-                    break
-            time.sleep(REQUEST_INTERVAL)   # APIへの負荷を抑える
+            if (ent.get("t") == f"{want_prefix}:00:00Z"
+                    and ent.get("a") is True
+                    and ent.get("sc") == COURT_CATEGORY_ID):
+                found.add(f"{d.isoformat()} {hour:02d}:00")
+                break
+        time.sleep(REQUEST_INTERVAL)   # APIへの負荷を抑える
 
     if checked == 0:
         raise RuntimeError("1件もチェックできなかった")
@@ -251,13 +253,6 @@ def notify_slack(opened, filled):
 
 
 def main():
-    # 30分ゲート: 15分毎cronの1回おきに実行（分が 0-14 / 30-44 のとき実行）
-    now_jst = datetime.now(JST)
-    if not os.environ.get("SHINAGAWA_FORCE") and not in_opening_window(now_jst):
-        if (now_jst.minute // 15) % 2 == 1:
-            print(f"[{datetime.now()}] 30分ゲート: このサイクルはスキップ")
-            return
-
     # 429後の待機中は想定内の見送りなので、失敗扱いにせず正常終了する
     # （429を受けた回そのものは従来どおり失敗として記録される）
     until = cooldown_until()
@@ -267,25 +262,29 @@ def main():
         return
 
     try:
-        current = scan_availability()
+        slots = current_batch(datetime.now(JST))
+        current = scan_availability(slots)
     except Exception as e:
         print(f"[{datetime.now()}] 品川: 取得失敗のため通知・記録をスキップ: {e}",
               file=sys.stderr)
         sys.exit(1)
 
     previous = load_previous()
-    opened = current - previous
+    checked = {slot.strftime("%Y-%m-%d %H:%M") for slot in slots}
     now_jst = datetime.now(JST)
-    filled = {slot for slot in previous - current
+    future = {slot for slot in previous
               if datetime.strptime(slot, "%Y-%m-%d %H:%M").replace(tzinfo=JST) > now_jst}
+    opened = current - previous
+    filled = (future & checked) - current
+    merged = current | (future - checked)
 
     if opened or filled:
         notify_slack(opened, filled)
         print(f"[{datetime.now()}] 品川通知: 空く{sorted(opened)} / 満席復帰{sorted(filled)}")
     else:
-        print(f"[{datetime.now()}] 品川: 変化なし (現在の空き: {sorted(current)})")
+        print(f"[{datetime.now()}] 品川: 変化なし (今回確認した空き: {sorted(current)})")
 
-    save_state(current)
+    save_state(merged)
 
 
 if __name__ == "__main__":

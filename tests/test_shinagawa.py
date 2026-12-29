@@ -19,7 +19,10 @@ class IsolatedCooldownTestCase(unittest.TestCase):
 
 
 class ShinagawaFailureTests(IsolatedCooldownTestCase):
-    @patch.dict(os.environ, {"SHINAGAWA_FORCE": "1"})
+    def scan_all(self):
+        return monitor.scan_availability(monitor.planned_slots(monitor.datetime.now(monitor.JST), None))
+
+
     @patch.object(monitor, "save_state")
     @patch.object(monitor, "notify_slack")
     @patch.object(monitor, "scan_availability")
@@ -38,7 +41,6 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
             monitor.main()
         scan.assert_called_once()
 
-    @patch.dict(os.environ, {"SHINAGAWA_FORCE": "1"})
     @patch.object(monitor, "save_state")
     @patch.object(monitor, "notify_slack")
     @patch.object(monitor, "scan_availability", side_effect=RuntimeError("empty"))
@@ -49,7 +51,7 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
         notify.assert_not_called()
         save.assert_not_called()
 
-    @patch.dict(os.environ, {"SHINAGAWA_FORCE": "1"}, clear=True)
+    @patch.dict(os.environ, {}, clear=True)
     @patch.object(monitor, "save_state")
     @patch.object(monitor, "load_previous", return_value=set())
     @patch.object(monitor, "scan_availability", return_value={"2026-11-12 19:00"})
@@ -72,7 +74,7 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
         with patch.object(monitor, "datetime") as fake_datetime, patch.object(monitor, "WINDOW_DAYS", 0):
             fake_datetime.side_effect = __import__("datetime").datetime
             fake_datetime.now.return_value = __import__("datetime").datetime(2026, 11, 12, 0, tzinfo=monitor.JST)
-            self.assertEqual(monitor.scan_availability(), {"2026-11-12 19:00"})
+            self.assertEqual(self.scan_all(), {"2026-11-12 19:00"})
         body = session.return_value.post.call_args.kwargs["json"]
         self.assertEqual(body["service_category_ids"], [monitor.COURT_CATEGORY_ID])
         self.assertEqual(body["orders"], [])
@@ -97,7 +99,7 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
                 patch.object(monitor, "target_hours", return_value=[19]), \
                 patch.object(monitor, "cooldown_until", return_value=0):
             clock.now.return_value = datetime(2026, 11, 12, 0, tzinfo=monitor.JST)
-            self.assertEqual(monitor.scan_availability(), {"2026-11-12 19:00"})
+            self.assertEqual(self.scan_all(), {"2026-11-12 19:00"})
         self.assertEqual(post.call_count, 2)
         self.assertEqual(post.call_args_list[0], post.call_args_list[1])
         request = call.post(monitor.GRID_URL, headers=ANY, timeout=30, json=ANY)
@@ -117,7 +119,7 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
         with patch.object(monitor, "datetime") as clock, patch.object(monitor, "WINDOW_DAYS", 0):
             clock.side_effect = __import__("datetime").datetime
             clock.now.return_value = __import__("datetime").datetime(2026, 11, 14, 0, tzinfo=monitor.JST)
-            self.assertEqual(monitor.scan_availability(), {"2026-11-14 12:00", "2026-11-14 17:00"})
+            self.assertEqual(self.scan_all(), {"2026-11-14 12:00", "2026-11-14 17:00"})
         self.assertEqual(session.return_value.post.call_count, 6)
 
     @patch.object(monitor.time, "sleep")
@@ -130,7 +132,7 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
         with patch.object(monitor, "datetime") as clock, patch.object(monitor, "WINDOW_DAYS", 0):
             clock.side_effect = __import__("datetime").datetime
             clock.now.return_value = __import__("datetime").datetime(2026, 11, 23, 0, tzinfo=monitor.JST)
-            self.assertEqual(monitor.scan_availability(), {"2026-11-23 12:00"})
+            self.assertEqual(self.scan_all(), {"2026-11-23 12:00"})
         self.assertEqual(session.return_value.post.call_count, 6)
 
 
@@ -146,10 +148,29 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
             clock.side_effect = datetime
             clock.now.return_value = datetime(2026, 11, 12, 0, tzinfo=monitor.JST)
             with self.assertRaisesRegex(RuntimeError, "429.*checked=0.*120"):
-                monitor.scan_availability()
+                self.scan_all()
         self.assertEqual(session.return_value.post.call_count, 1)
         sleep.assert_not_called()
         record.assert_called_once_with("120")
+
+    @patch.object(monitor, "save_state")
+    @patch.object(monitor, "notify_slack")
+    @patch.object(monitor.time, "sleep")
+    @patch.object(monitor.requests, "Session")
+    def test_partial_batch_429_preserves_state_and_stops(self, session, sleep, notify, save):
+        ok = Mock(status_code=200)
+        ok.json.return_value = {"availability_grid": {"data": [{"t": "other"}]}}
+        limited = Mock(status_code=429, headers={"Retry-After": "60"})
+        post = session.return_value.post
+        post.side_effect = [ok, limited]
+        with self.assertRaises(SystemExit) as result:
+            monitor.main()
+        self.assertEqual(result.exception.code, 1)
+        self.assertGreater(monitor.cooldown_until(), monitor.time.time())
+        monitor.main()
+        self.assertEqual(post.call_count, 2)
+        notify.assert_not_called()
+        save.assert_not_called()
 
     def test_rate_limit_cooldown_is_persisted_and_prevents_requests(self):
         import json
@@ -160,7 +181,7 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
             self.assertEqual(monitor.record_rate_limit('3600'), 4600)
             self.assertEqual(json.loads(Path(monitor.RATE_LIMIT_FILE).read_text())['until'], 4600)
             with self.assertRaisesRegex(RuntimeError, '429待機中'):
-                monitor.scan_availability()
+                self.scan_all()
             session.assert_not_called()
 
     @patch.object(monitor.time, "sleep")
@@ -172,7 +193,7 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
         with patch.object(monitor, "datetime") as clock, patch.object(monitor, "WINDOW_DAYS", 15):
             clock.side_effect = datetime
             clock.now.return_value = datetime(2026, 11, 12, 19, 30, tzinfo=monitor.JST)
-            monitor.scan_availability()
+            self.scan_all()
         bodies = [call.kwargs['json']['start_at'] for call in session.return_value.post.call_args_list]
         self.assertNotIn('2026-11-12T10:00:00Z', bodies)
         self.assertIn('2026-11-12T11:00:00Z', bodies)
@@ -186,43 +207,49 @@ class OpeningWindowTests(IsolatedCooldownTestCase):
         from datetime import datetime
         return datetime(*args, tzinfo=monitor.JST)
 
-    def test_weekend_opening_two_weeks_before_bypasses_gate(self):
-        # 2026-12-19(土) 12:00〜17:00 の枠は 12/5 の同時刻に開放される
-        self.assertTrue(monitor.in_opening_window(self.at(2026, 12, 5, 11, 45)))
-        self.assertTrue(monitor.in_opening_window(self.at(2026, 12, 5, 14, 15)))
-        self.assertTrue(monitor.in_opening_window(self.at(2026, 12, 5, 17, 20)))
-        self.assertFalse(monitor.in_opening_window(self.at(2026, 12, 5, 17, 30)))
-        self.assertFalse(monitor.in_opening_window(self.at(2026, 12, 5, 11, 30)))
+    def test_two_batches_cover_all_52_slots(self):
+        even = monitor.current_batch(self.at(2026, 12, 29, 12, 7))
+        odd = monitor.current_batch(self.at(2026, 12, 29, 12, 15))
+        self.assertEqual((len(even), len(odd)), (26, 26))
+        self.assertFalse(set(even) & set(odd))
+        self.assertEqual(set(even + odd), set(monitor.planned_slots(self.at(2026, 12, 29, 12, 7), None)))
 
-    def test_weekday_opening_uses_evening_hours(self):
-        # 2026-12-21(月) 19:00 / 20:00 の枠は 12/7 の同時刻に開放される
-        self.assertTrue(monitor.in_opening_window(self.at(2026, 12, 7, 19, 10)))
-        self.assertFalse(monitor.in_opening_window(self.at(2026, 12, 7, 12, 0)))
+    def test_new_openings_in_both_batches_only_after_release(self):
+        from datetime import timedelta
+        for start in [self.at(2026, 12, 5, 12), self.at(2026, 12, 7, 19),
+                      self.at(2026, 12, 28, 13)]:
+            slot = start + monitor.BOOKING_LEAD
+            other = 1 - slot.hour % 2
+            self.assertNotIn(slot, monitor.planned_slots(start - timedelta(minutes=1), None))
+            for minute in [0, 15, 20]:
+                self.assertIn(slot, monitor.planned_slots(start + timedelta(minutes=minute), other))
+            self.assertNotIn(slot, monitor.planned_slots(start + timedelta(minutes=21), other))
 
-    def test_holiday_opening_uses_weekend_hours(self):
-        # 2027-01-11(月・成人の日) の枠は 2026-12-28 12:00〜 に開放される
-        self.assertTrue(monitor.in_opening_window(self.at(2026, 12, 28, 13, 0)))
-
-    @patch.dict(os.environ, {}, clear=True)
-    @patch.object(monitor, "scan_availability", side_effect=RuntimeError("ran"))
-    def test_gate_skips_outside_opening_window(self, scan):
+    @patch.object(monitor, "save_state")
+    @patch.object(monitor, "notify_slack")
+    @patch.object(monitor, "load_previous", return_value={
+        "2026-12-28 19:00", "2026-12-29 19:00", "2026-12-29 20:00"})
+    @patch.object(monitor, "scan_availability", return_value={"2026-12-30 20:00"})
+    def test_keep_unchecked_drop_expired_and_notify_only_checked(self, scan, load, notify, save):
         from datetime import datetime
-        with patch.object(monitor, "datetime") as clock:
-            clock.side_effect = datetime
-            clock.now.return_value = self.at(2026, 12, 2, 10, 20)
+        with patch.object(monitor, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = self.at(2026, 12, 29, 12, 7)
             monitor.main()
-        scan.assert_not_called()
+        notify.assert_called_once_with({"2026-12-30 20:00"}, {"2026-12-29 20:00"})
+        save.assert_called_once_with({"2026-12-29 19:00", "2026-12-30 20:00"})
 
-    @patch.dict(os.environ, {}, clear=True)
-    @patch.object(monitor, "scan_availability", side_effect=RuntimeError("ran"))
-    def test_gate_bypassed_inside_opening_window(self, scan):
+    @patch.object(monitor.time, "sleep")
+    @patch.object(monitor.requests, "Session")
+    def test_default_scan_checks_only_current_batch(self, session, sleep):
         from datetime import datetime
-        with patch.object(monitor, "datetime") as clock:
-            clock.side_effect = datetime
-            clock.now.return_value = self.at(2026, 12, 5, 12, 20)
-            with self.assertRaises(SystemExit):
-                monitor.main()
-        scan.assert_called_once()
+        post = session.return_value.post
+        post.return_value.json.return_value = {"availability_grid": {"data": [{"t":"other"}]}}
+        with patch.object(monitor, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = self.at(2026, 12, 29, 12, 15)
+            monitor.scan_availability()
+        self.assertEqual(post.call_count, 26)
+        self.assertTrue(all(int(c.kwargs["json"]["start_at"][11:13]) % 2 == 0
+                            for c in post.call_args_list))
 
 
 if __name__ == "__main__":

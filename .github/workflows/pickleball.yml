@@ -7,7 +7,7 @@ on:
   workflow_dispatch:       # 手動実行 / 外部cronトリガ用
     inputs:
       force_shinagawa:
-        description: '品川チェックの30分ゲートを無視して実行 (1で有効)'
+        description: '互換用。品川は毎回、対象の半分と新規開放枠を自動確認'
         required: false
         default: ""
       force_ginza_monthly:
@@ -50,7 +50,6 @@ jobs:
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SLACK_CHANNEL_PB: ${{ secrets.SLACK_CHANNEL_PB }}
-          SHINAGAWA_FORCE: ${{ inputs.force_shinagawa }}
         run: python monitor_shinagawa.py
 
       - name: Run monthly opening scan (Ginza)

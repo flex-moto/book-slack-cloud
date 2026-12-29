@@ -168,7 +168,7 @@ def scan_availability():
             if r.status_code == 429:
                 retry_after = r.headers.get("Retry-After")
                 until = record_rate_limit(retry_after)
-                raise RuntimeError(f"TableCheck HTTP 429; 再試行を停止 (Retry-After: {retry_after or '未提示'}, 待機期限: {datetime.fromtimestamp(until, JST).isoformat()})")
+                raise RuntimeError(f"TableCheck HTTP 429; checked={checked} slot={slot_at.isoformat()}; 再試行を停止 (Retry-After: {retry_after or '未提示'}, 待機期限: {datetime.fromtimestamp(until, JST).isoformat()})")
             r.raise_for_status()
             data = (r.json().get("availability_grid") or {}).get("data")
             # TableCheck は日付/条件により data を list 以外で返すことがある

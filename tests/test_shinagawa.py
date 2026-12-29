@@ -2,7 +2,7 @@ import os
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import ANY, Mock, call, patch
 import monitor_shinagawa as monitor
 
 
@@ -88,6 +88,9 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
         response.json.return_value = {"availability_grid": {"data": [
             {"t": "2026-11-12T10:00:00Z", "a": True, "sc": monitor.COURT_CATEGORY_ID},
         ]}}
+        events = Mock()
+        events.attach_mock(post, "post")
+        events.attach_mock(sleep, "sleep")
         post.side_effect = [monitor.requests.exceptions.ReadTimeout, response]
         with patch.object(monitor, "datetime", wraps=datetime) as clock, \
                 patch.object(monitor, "WINDOW_DAYS", 0), \
@@ -97,7 +100,10 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
             self.assertEqual(monitor.scan_availability(), {"2026-11-12 19:00"})
         self.assertEqual(post.call_count, 2)
         self.assertEqual(post.call_args_list[0], post.call_args_list[1])
-        sleep.assert_any_call(3)
+        request = call.post(monitor.GRID_URL, headers=ANY, timeout=30, json=ANY)
+        self.assertEqual(events.method_calls, [
+            request, call.sleep(3), request, call.sleep(monitor.REQUEST_INTERVAL),
+        ])
 
     @patch.object(monitor.time, "sleep")
     @patch.object(monitor.requests, "Session")
@@ -139,7 +145,7 @@ class ShinagawaFailureTests(IsolatedCooldownTestCase):
         with patch.object(monitor, "datetime") as clock, patch.object(monitor, "WINDOW_DAYS", 0):
             clock.side_effect = datetime
             clock.now.return_value = datetime(2026, 11, 12, 0, tzinfo=monitor.JST)
-            with self.assertRaisesRegex(RuntimeError, "429.*120"):
+            with self.assertRaisesRegex(RuntimeError, "429.*checked=0.*120"):
                 monitor.scan_availability()
         self.assertEqual(session.return_value.post.call_count, 1)
         sleep.assert_not_called()

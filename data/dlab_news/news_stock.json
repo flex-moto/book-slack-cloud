@@ -1,7 +1,16 @@
 {
   "schema_version": 1,
-  "last_checked_at": "2026-12-29T23:01:10.532165+00:00",
+  "last_checked_at": "2026-12-30T23:00:56.273571+00:00",
   "articles": [
+    {
+      "title": "GPT-6.3 Astra & ACE Music V1 Flashで作る全自動のお手軽MV。ワンショットで4曲から4K映像まで",
+      "dlab_url": "https://daigovideolab.jp/blog/mcxqd3l5wso7ss7fcsvp3b",
+      "published": "2026-12-30",
+      "url": "https://daigovideolab.jp/blog/mcxqd3l5wso7ss7fcsvp3b",
+      "summary": "Dラボの記事。GPT-6.3 Astraに曲の好みと主人公のイメージを伝えるワンショットの指示で、導入から選曲、作詞、画像・動画生成、4K化、16:9の編集・試写・修正までを任せたMV制作の試み。音楽はMacで動くACE Music V1 Flashで4曲・計12テイクを生成。映像用の画像・動画生成は従量課金が発生したと記載。",
+      "detail": "対象はDラボのブログ記事（2026-12-30公開）。記事内容として確認できる点: (1) GPT-6.3 Astraが全体の進行と判断を担当し、作詞、テイク選び、絵の指示、カット割り、編集、試写と修正を行った。(2) 音楽はACE Music V1 Flashで歌声とバンド演奏をまとめて生成し、4曲計12テイクを作成。手元のMacで動かし、生成料は0円と記載。(3) 映像はMidjourney V9で作画、Nano Banana 3で人物・小物・背景の切り出し、HappyWanで短い動画化、After Effects 2027で仕上げ。(4) 歌詞の表示は187か所に区切って処理したと記載。(5) 映像側は月額契約ツールに加え、画像・動画の従量課金が発生。記事の3行まとめでは画像と動画の従量料金は約1,920円とされる。Codex週次枠の使用率の変化も記載。作業は「試写で見つけた問題を直して再書き出す」検証ループを自動化した点が特徴。性能や品質の一般的評価は記事の主観的な評価に留まるため断定しない。",
+      "collected_at": "2026-12-30T23:00:56.273571+00:00"
+    },
     {
       "title": "Claude Opus 5.6・Sonnet 5.6リリース！価格据え置きで何が変わった？3D設計・他社比較・旧モデルに切り替わる安全対策まで総まとめ",
       "dlab_url": "https://daigovideolab.jp/blog/ig238ebmkshmsnn18p4i7",
